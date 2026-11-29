@@ -1,0 +1,194 @@
+-- =====================================================================
+-- CampusFest Growth Center — core schema
+-- Source tables mirror the supplied Attendee dataset (deduplicated on
+-- stable IDs). Management tables (tasks, decisions, settings) power the
+-- execution tool. src.* keeps a pristine copy for reset / chatbot tests.
+-- =====================================================================
+
+create schema if not exists src;
+
+-- ---------- source-mirroring tables ---------------------------------
+create table public.event (
+  event_name       text primary key,
+  history_start    date not null,
+  history_end      date not null,
+  event_starts_at  timestamptz not null,
+  event_ends_at    timestamptz not null,
+  timezone         text not null default 'Asia/Kolkata',
+  currency         text not null default 'INR'
+);
+
+create table public.targets (
+  target_version                    text primary key,
+  effective_at                      timestamptz not null,
+  identified_external_people_goal   int not null,
+  registration_goal                 int not null,
+  unique_external_visitors_goal     int not null,
+  marketing_budget_inr              int not null
+);
+
+create table public.team (
+  owner_id    text primary key,
+  owner_name  text not null,
+  role        text
+);
+
+create table public.campaigns (
+  campaign_id        text primary key,
+  campaign_name      text not null,
+  channel            text not null,
+  target_audience    text,
+  objective          text,
+  owner_id           text references public.team(owner_id),
+  created_at         timestamptz,
+  planned_start_at   timestamptz,
+  planned_end_at     timestamptz,
+  -- management fields (not in source)
+  status             text not null default 'active'
+                     check (status in ('planned','active','scaling','fixing','paused','stopped','completed')),
+  planned_budget_inr int,
+  notes              text,
+  updated_at         timestamptz not null default now()
+);
+
+create table public.daily_marketing (
+  activity_id            text primary key,
+  campaign_id            text not null references public.campaigns(campaign_id),
+  activity_date          date not null,
+  impressions            int not null default 0,
+  clicks                 int not null default 0,
+  reported_reach         int not null default 0,
+  landing_page_sessions  int not null default 0,
+  registration_starts    int not null default 0,
+  marketing_spend_inr    int not null default 0,
+  platform               text
+);
+create index on public.daily_marketing (campaign_id, activity_date);
+
+create table public.people (
+  person_id          text primary key,
+  person_name        text not null,
+  person_type        text not null check (person_type in ('external','internal','staff','test')),
+  first_seen_at      timestamptz not null,
+  first_touch_source text not null,
+  first_campaign_id  text references public.campaigns(campaign_id),
+  owner_id           text
+);
+create index on public.people (first_campaign_id);
+
+create table public.interactions (
+  interaction_id  text primary key,
+  person_id       text not null references public.people(person_id),
+  campaign_id     text references public.campaigns(campaign_id),
+  occurred_at     timestamptz not null,
+  event_type      text not null,
+  detail          text
+);
+create index on public.interactions (campaign_id, event_type);
+create index on public.interactions (person_id);
+
+create table public.registrations (
+  registration_id text primary key,
+  person_id       text not null references public.people(person_id),
+  campaign_id     text references public.campaigns(campaign_id),
+  registered_at   timestamptz not null
+);
+create index on public.registrations (campaign_id);
+create index on public.registrations (person_id);
+
+create table public.registration_history (
+  history_id      text primary key,
+  registration_id text not null references public.registrations(registration_id),
+  effective_at    timestamptz not null,
+  status          text not null check (status in ('interested','confirmed','cancelled','waitlisted'))
+);
+create index on public.registration_history (registration_id, effective_at desc);
+
+create table public.checkins (
+  event_id        text primary key,
+  person_id       text not null references public.people(person_id),
+  registration_id text references public.registrations(registration_id),
+  campaign_id     text references public.campaigns(campaign_id),
+  occurred_at     timestamptz not null,
+  result          text not null check (result in ('admitted','denied','pending')),
+  verification    text not null check (verification in ('verified','unverified')),
+  source          text not null check (source in ('scanner','manual'))
+);
+create index on public.checkins (person_id);
+
+-- ---------- management tables ---------------------------------------
+create table public.tasks (
+  id           bigint generated by default as identity primary key,
+  title        text not null,
+  description  text,
+  campaign_id  text references public.campaigns(campaign_id),
+  owner_id     text references public.team(owner_id),
+  due_date     date,
+  status       text not null default 'todo' check (status in ('todo','in_progress','blocked','done')),
+  priority     text not null default 'medium' check (priority in ('high','medium','low')),
+  source       text not null default 'manual' check (source in ('manual','copilot','rule')),
+  kpi          text,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
+create table public.decisions (
+  id               bigint generated by default as identity primary key,
+  campaign_id      text references public.campaigns(campaign_id),
+  decision         text not null check (decision in ('scale','change','stop','keep','test')),
+  rationale        text not null,
+  budget_delta_inr int default 0,
+  evidence         jsonb,
+  source           text not null default 'manual' check (source in ('manual','copilot','rule')),
+  created_at       timestamptz not null default now()
+);
+
+-- tunable assumptions & decision thresholds (used by dashboard AND copilot)
+create table public.settings (
+  key          text primary key,
+  value        numeric not null,
+  label        text not null,
+  description  text,
+  kind         text not null default 'assumption' check (kind in ('assumption','threshold'))
+);
+
+create table public.chat_messages (
+  id          bigint generated always as identity primary key,
+  session_id  text not null,
+  role        text not null check (role in ('user','assistant')),
+  content     text not null,
+  meta        jsonb,
+  created_at  timestamptz not null default now()
+);
+create index on public.chat_messages (session_id, created_at);
+
+-- audit trail of every data edit (lets the copilot explain "what changed")
+create table public.change_log (
+  id          bigint generated always as identity primary key,
+  table_name  text not null,
+  op          text not null,
+  row_key     text,
+  old_row     jsonb,
+  new_row     jsonb,
+  changed_at  timestamptz not null default now()
+);
+
+create or replace function public.tg_change_log() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare k text;
+begin
+  if coalesce(current_setting('app.resetting', true), '') = 'on' then return coalesce(new, old); end if;
+  k := coalesce(
+        (case when tg_op = 'DELETE' then to_jsonb(old) else to_jsonb(new) end) ->> tg_argv[0], '');
+  insert into public.change_log(table_name, op, row_key, old_row, new_row)
+  values (tg_table_name, tg_op, k,
+          case when tg_op in ('UPDATE','DELETE') then to_jsonb(old) end,
+          case when tg_op in ('UPDATE','INSERT') then to_jsonb(new) end);
+  return coalesce(new, old);
+end $$;
+
+create or replace function public.tg_touch() returns trigger language plpgsql set search_path = public as $$
+begin new.updated_at := now(); return new; end $$;
+
+create trigger touch_tasks before update on public.tasks for each row execute function public.tg_touch();
+create trigger touch_campaigns before update on public.campaigns for each row execute function public.tg_touch();

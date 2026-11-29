@@ -1,0 +1,10 @@
+table_name,source_rows,duplicate_rows_removed,loaded_rows
+event,1,0,1
+targets,2,0,2
+campaigns,7,0,7
+daily_marketing,483,2,481
+people,3685,0,3685
+interactions,11650,0,11650
+registrations,2840,0,2840
+registration_history,5911,4,5907
+checkins,3390,20,3370
