@@ -39,9 +39,9 @@ function Funnel({ k }) {
     { label: "Landing sessions", v: a.landing_page_sessions, conv: a.landing_page_sessions / a.clicks, convLabel: "per click" },
   ];
   const people = [
-    { label: "Identified people", v: a.identified_people, sub: "external, de-duplicated", color: "var(--c-indigo)" },
-    { label: "Registrants", v: a.registrants, conv: a.registrants / a.identified_people, convLabel: "registered", color: "var(--c-blue)" },
-    { label: "Confirmed now", v: a.confirmed, conv: a.confirmed / a.registrants, convLabel: "still confirmed", color: "var(--c-pink)", sub: `${num(a.cancelled)} cancelled · ${num(a.waitlisted)} waitlisted` },
+    { label: "Identified people", v: a.identified_people, sub: "external, de-duplicated", color: "var(--ink)" },
+    { label: "Registrants", v: a.registrants, conv: a.registrants / a.identified_people, convLabel: "registered", color: "var(--ink)" },
+    { label: "Confirmed now", v: a.confirmed, conv: a.confirmed / a.registrants, convLabel: "still confirmed", color: "var(--ink)", sub: `${num(a.cancelled)} cancelled · ${num(a.waitlisted)} waitlisted` },
   ];
   return (
     <div className="funnel" aria-label="Attendee funnel">

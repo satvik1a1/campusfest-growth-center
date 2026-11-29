@@ -6,7 +6,7 @@ import { Card, PageHead, Loading, ErrorNote, Button } from "../ui.jsx";
 import { BarChart } from "../charts.jsx";
 import { num, pct, shortDate } from "../format.js";
 
-const STAGE_COLORS = ["var(--c-violet)", "var(--c-indigo)", "var(--c-blue)", "var(--c-teal)", "var(--c-pink)", "var(--c-orange)"];
+const STAGE_INK = "#27272a"; // every stage in ink; the final (outcome) stage in the accent
 const DROP_LABEL = {
   never_started_form: ["Never started the form", "Top-of-funnel interest that never acted. Retarget with the line-up and FAQs."],
   form_abandoned: ["Started but abandoned the form", "High intent, one step away. Send a 24-hour form-resume nudge."],
@@ -34,7 +34,7 @@ function Waterfall({ data }) {
             <div className="wf-row">
               <div className="wf-label">{s.label}</div>
               <div className="wf-track">
-                <div className="wf-bar" style={{ width: `${Math.max(2, (s.people / top) * 100)}%`, background: STAGE_COLORS[i % STAGE_COLORS.length] }}>
+                <div className="wf-bar" style={{ width: `${Math.max(2, (s.people / top) * 100)}%`, background: i === stages.length - 1 ? "var(--accent)" : STAGE_INK }}>
                   <span>{num(s.people)}</span>
                 </div>
               </div>

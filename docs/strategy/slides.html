@@ -5,119 +5,123 @@
 <title>CampusFest Bengaluru · Attendee Growth Strategy · Satvik Pratap Singh</title>
 <style>
   @page { size: 1600px 900px; margin: 0; }
-  :root { --ink:#1e1747; --ink2:#46426b; --ink3:#7d799c; --line:#e6e3f3; --soft:#f5f3ff;
-    --violet:#6d4cff; --blue:#2f80ed; --teal:#0fb5a6; --pink:#ec4899; --orange:#ff8a3d; --amber:#f5a524;
-    --good:#0e9f6e; --bad:#e11d48; --warn:#c2610c;
-    --grad: linear-gradient(120deg, #6d4cff 0%, #c13fd8 48%, #ff6a6a 78%, #ff9f43 100%);
-    --gsoft: linear-gradient(120deg, #efeaff 0%, #fde8f4 60%, #fff0e3 100%);
+  :root { --ink:#0a0a0a; --ink2:#3f3f46; --ink3:#71717a; --line:#e3e3e6; --soft:#f4f4f5;
+    --accent:#2f5bff; --accent-soft:#eaefff; --violet:#2f5bff; --blue:#2f5bff; --teal:#0e9c8a; --pink:#e2683c; --orange:#e2683c; --amber:#b7791f;
+    --good:#0f8a5f; --bad:#d6455d; --warn:#a8570a;
+    --grad: #0a0a0a;
+    --gsoft: #f4f4f5;
     --t-num: 30px; --t-body: 14.5px; --t-small: 11.5px; }
   * { box-sizing: border-box; }
-  body { margin:0; background:#ccc; font: var(--t-body)/1.38 "Inter", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; background:#ccc; font: var(--t-body)/1.38 "Inter", system-ui, sans-serif; font-feature-settings: "cv11","ss01"; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .slide { width:1600px; height:900px; position:relative; overflow:hidden; page-break-after:always; padding: 24px 36px 14px; display:flex; flex-direction:column; gap: 12px;
-    background: radial-gradient(700px 360px at 100% 0%, #efe7ff 0%, transparent 70%), radial-gradient(600px 300px at 0% 100%, #ffe8f3 0%, transparent 70%), #fbfaff; }
-  .slide::after { content:""; position:absolute; left:0; right:0; top:0; height:8px; background: var(--grad); }
-  h1, h2, .n { font-family: "Poppins", "Inter", sans-serif; }
+    background-color:#f6f6f5; background-image: linear-gradient(rgba(10,10,10,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.04) 1px, transparent 1px); background-size: 40px 40px; }
+  .slide::after { content:""; position:absolute; left:0; right:0; top:0; height:4px; background: var(--ink); }
+  h1, h2, .n { font-family: "Inter Display", "Inter", sans-serif; }
   .top { display:flex; justify-content:space-between; align-items:flex-end; gap: 24px; }
-  .chip { display:inline-block; background: var(--grad); color:#fff; font-weight:700; font-size:13px; padding:4px 12px; border-radius:999px; }
-  h1 { font-size:30px; line-height:1.12; margin:8px 0 0; letter-spacing:-0.02em; font-weight:700; }
-  h1 .g { background: var(--grad); -webkit-background-clip:text; background-clip:text; color: transparent; }
-  h2 { font-size:17px; margin:0 0 8px; font-weight:700; letter-spacing:-0.01em; display:flex; align-items:center; gap:8px; }
-  h2 i { width:8px; height:19px; border-radius:4px; background: var(--grad); display:inline-block; flex:none; }
-  .who { text-align:right; background:#fff; border:1px solid var(--line); border-radius:16px; padding:9px 16px; box-shadow: 0 6px 20px rgba(91,63,255,.08); white-space:nowrap; }
-  .who b { font-family:"Poppins"; font-size:19px; display:block; }
+  .chip { display:inline-flex; align-items:center; gap:8px; color: var(--ink2); font-weight:600; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase; }
+  .chip::before { content:""; width:9px; height:9px; background: var(--accent); }
+  h1 { font-size:31px; line-height:1.12; margin:8px 0 0; letter-spacing:-0.025em; font-weight:700; }
+  h1 .g { color: var(--accent); }
+  h2 { font-size:17px; margin:0 0 8px; font-weight:600; letter-spacing:-0.015em; display:flex; align-items:center; gap:8px; }
+  h2 i { width:8px; height:8px; background: var(--ink); display:inline-block; flex:none; }
+  .who { text-align:right; background:#fff; border:1px solid var(--line); border-radius:10px; padding:9px 16px; white-space:nowrap; }
+  .who b { font-family:"Inter Display"; font-size:19px; display:block; }
   .who span { font-size:13px; color: var(--ink2); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:13px 16px; box-shadow: 0 1px 2px rgba(30,23,71,.04), 0 8px 24px rgba(91,63,255,.06); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:13px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
   .grid { display:grid; gap:12px; }
   .small { font-size: var(--t-small); color: var(--ink3); }
   b.up { color: var(--good); } b.dn { color: var(--bad); }
   table { border-collapse: collapse; width:100%; font-variant-numeric: tabular-nums; }
-  th { text-align:left; font-size:12.5px; font-weight:600; color:#6f6a94; padding:4px 8px; background:#f8f7fd; }
-  td { padding:4px 8px; border-bottom:1px solid #f0eef8; }
+  th { text-align:left; font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color: var(--ink3); padding:5px 8px; background:#f7f7f6; }
+  td { padding:4px 8px; border-bottom:1px solid #eeeef0; }
   .num { text-align:right; }
   ul { margin:0; padding-left:18px; } li { margin:3px 0; }
   .foot { margin-top:auto; display:flex; justify-content:space-between; gap:20px; font-size: var(--t-small); color: var(--ink3); }
   .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
-  .stat { border-radius:16px; padding:10px 12px; color:#fff; }
+  .stat { border-radius:8px; padding:10px 12px; color:#fff; background:#0a0a0a !important; }
   .stat .n { font-size: var(--t-num); font-weight:800; display:block; line-height:1.05; }
   .stat span { font-size:14px; display:block; margin-top:3px; line-height:1.3; }
-  .seg { display:grid; grid-template-columns: 10px 1fr auto; gap: 2px 12px; align-items:center; padding:9px 0; border-bottom:1px solid #f0eef8; }
+  .seg { display:grid; grid-template-columns: 10px 1fr auto; gap: 2px 12px; align-items:center; padding:9px 0; border-bottom:1px solid #eeeef0; }
   .seg:last-of-type { border-bottom:0; }
   .seg i { width:10px; height:38px; border-radius:5px; }
   .seg b { font-size:15px; } .seg small { display:block; color: var(--ink2); font-size:13.5px; }
-  .seg em { font-style:normal; font-family:"Poppins"; font-weight:800; font-size:22px; text-align:right; }
+  .seg em { font-style:normal; font-family:"Inter Display"; font-weight:800; font-size:22px; text-align:right; }
   .pills { display:grid; gap:7px; }
-  .pill { background: var(--gsoft); border-radius:12px; padding:8px 12px; font-size:14.5px; }
-  .pill b { font-family:"Poppins"; }
+  .pill { background: #fff; border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14.5px; }
+  .pill b { font-family:"Inter Display"; }
   .scen { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; height: 238px; }
   .scen .col { display:flex; flex-direction:column; justify-content:flex-end; text-align:center; }
-  .scen .bar { border-radius:14px 14px 6px 6px; color:#fff; padding:9px 4px; }
+  .scen .bar { border-radius:6px 6px 2px 2px; color:#fff; padding:9px 4px; }
   .scen .bar .n { font-size:30px; font-weight:800; line-height:1; display:block; }
   .scen .bar span { font-size:13px; }
   .scen .lab { font-weight:700; font-size:15px; margin-top:6px; } .scen .sub { font-size:13px; color: var(--ink2); line-height:1.3; min-height:34px; }
   .fun { display:grid; gap:6px; }
   .fun .r { display:grid; grid-template-columns: 190px 1fr 76px; gap:10px; align-items:center; font-size:14.5px; }
-  .fun .t { height:30px; background:#f4f2fb; border-radius:9px; overflow:hidden; }
-  .fun .b { height:100%; border-radius:9px; color:#fff; font-family:"Poppins"; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:flex-end; padding-right:10px; }
-  .fun .c { text-align:right; font-weight:700; color: var(--violet); font-size:14px; }
+  .fun .t { height:30px; background:#f1f1f3; border-radius:5px; overflow:hidden; }
+  .fun .b { height:100%; border-radius:5px; color:#fff; font-family:"Inter Display"; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:flex-end; padding-right:10px; }
+  .fun .c { text-align:right; font-weight:700; color: var(--ink); font-size:14px; }
   .div { display:grid; grid-template-columns: 230px 0.55fr 1fr 58px; gap: 7px 0; align-items:center; font-size:14.5px; }
-  .div .neg { display:flex; justify-content:flex-end; padding-right:2px; border-right:2px solid #d9d3fb; height:22px; }
-  .div .pos { display:flex; padding-left:2px; height:22px; }
-  .div .neg div { background: linear-gradient(90deg, #ff8fa8, var(--bad)); border-radius:7px 0 0 7px; }
-  .div .pos div { background: linear-gradient(90deg, var(--teal), #3fd9b5); border-radius:0 7px 7px 0; }
-  .div .v { text-align:right; font-weight:800; font-family:"Poppins"; font-size:16px; }
+  .div .neg { display:flex; justify-content:flex-end; padding-right:2px; border-right:1.5px solid var(--ink); height:26px; }
+  .div .pos { display:flex; padding-left:2px; height:26px; }
+  .div .neg div { background: var(--bad); border-radius:4px 0 0 4px; }
+  .div .pos div { background: var(--accent); border-radius:0 4px 4px 0; }
+  .div .v { text-align:right; font-weight:800; font-family:"Inter Display"; font-size:16px; }
   .div small { color: var(--ink3); font-size:13px; }
   .bets { display:grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .bet { background:#fff; border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow: 0 8px 22px rgba(91,63,255,.07); display:flex; flex-direction:column; }
-  .bet .hd { color:#fff; padding:10px 13px 9px; position:relative; }
-  .bet .hd .rk { font-family:"Poppins"; font-weight:800; font-size:40px; line-height:1; opacity:.35; position:absolute; right:10px; top:4px; }
-  .bet .hd b { font-family:"Poppins"; font-size:16px; line-height:1.2; display:block; padding-right:34px; min-height:39px; }
+  .bet { background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.04); display:flex; flex-direction:column; }
+  .bet .hd { color:#fff; padding:10px 13px 9px; position:relative; background:#0a0a0a !important; }
+  .bet .hd .rk { font-family:"Inter Display"; font-weight:700; font-size:40px; line-height:1; opacity:.3; position:absolute; right:10px; top:4px; }
+  .bet .hd b { font-family:"Inter Display"; font-size:16px; line-height:1.2; display:block; padding-right:34px; min-height:39px; }
   .bet .hd .n { font-weight:800; font-size:30px; display:block; line-height:1.15; }
   .bet .hd .n small { font-size:13px; font-weight:500; }
   .bet .bd { padding:8px 13px 10px; display:grid; gap:5px; font-size:14px; line-height:1.3; flex:1; align-content:start; }
-  .bet .k { font-size:11.5px; font-weight:700; color: var(--ink3); display:block; letter-spacing:.03em; }
+  .bet .k { font-size:11px; font-weight:600; color: var(--ink3); display:block; letter-spacing:.09em; }
   .ice { display:grid; grid-template-columns: auto 1fr auto; gap:8px; align-items:center; font-size:12.5px; color: var(--ink2); margin-top:auto; }
-  .ice .tr { height:8px; border-radius:4px; background:#efedf8; overflow:hidden; }
-  .ice .tr div { height:100%; background: var(--grad); }
-  .ice b { font-family:"Poppins"; font-size:17px; color: var(--ink); }
+  .ice .tr { height:6px; border-radius:3px; background:#eeeef0; overflow:hidden; }
+  .ice .tr div { height:100%; background: var(--accent); }
+  .ice b { font-family:"Inter Display"; font-size:17px; color: var(--ink); }
   .wfall { display:grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height:138px; }
   .wfall .c { display:flex; flex-direction:column; }
-  .wfall .plot { position:relative; flex:1; margin-top:20px; border-bottom:2px solid #e6e3f3; }
-  .wfall .blk { position:absolute; left:0; right:0; border-radius:8px; }
-  .wfall .blk span { position:absolute; top:-20px; left:-6px; right:-6px; text-align:center; font-family:"Poppins"; font-weight:800; font-size:15px; color: var(--ink); }
+  .wfall .plot { position:relative; flex:1; margin-top:20px; border-bottom:1.5px solid var(--ink); }
+  .wfall .blk { position:absolute; left:0; right:0; border-radius:3px; }
+  .wfall .blk span { position:absolute; top:-20px; left:-6px; right:-6px; text-align:center; font-family:"Inter Display"; font-weight:800; font-size:15px; color: var(--ink); }
   .wfall .l { font-size:12.5px; color: var(--ink2); margin-top:3px; text-align:center; white-space:nowrap; }
   .no { display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; }
-  .no div { border:1.5px dashed #e3b7c8; background:#fff7fa; border-radius:12px; padding:6px 10px; font-size:13.5px; line-height:1.3; }
+  .no div { border:1.5px dashed #c8c8ce; background:#fafafa; border-radius:8px; padding:6px 10px; font-size:13.5px; line-height:1.3; }
   .no b { color: var(--bad); display:block; }
   .gantt { display:grid; grid-template-columns: 368px repeat(11, 1fr); gap: 3px 3px; align-items:center; font-size:13.5px; }
   .gh { color: var(--ink3); font-weight:600; text-align:center; font-size:12.5px; }
   .gl { font-weight:600; white-space:nowrap; } .gl span { color: var(--ink3); font-weight:500; }
-  .gb { color:#fff; border-radius:7px; padding:2px 10px; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .callout { background: var(--grad); color:#fff; border-radius:18px; padding:14px 18px; font-size:15.5px; line-height:1.45; box-shadow: 0 10px 26px rgba(193,63,216,.25); }
-  .callout b { font-family:"Poppins"; }
-  .callout .big { font-family:"Poppins"; font-weight:800; font-size:30px; line-height:1.05; display:block; margin-bottom:6px; }
+  .gb { color:#fff; border-radius:4px; padding:2px 10px; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .callout { background-color:#0a0a0a; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 24px 24px; color:#d4d4d8; border-radius:10px; padding:14px 18px; font-size:15.5px; line-height:1.45; }
+  .callout b { color:#fff; }
+  .callout b { font-family:"Inter Display"; }
+  .callout .big { font-family:"Inter Display"; font-weight:700; font-size:30px; line-height:1.05; display:block; margin-bottom:6px; color:#fff; }
+  .callout .big::before { content:""; display:inline-block; width:12px; height:12px; background: var(--accent); margin-right:12px; vertical-align: 4px; }
   .lead { display:grid; gap:5px; }
   .lead .r { display:grid; grid-template-columns: 180px 1fr; gap:10px; align-items:center; font-size:14px; padding-right:48px; }
   .lead .bars { display:grid; gap:3px; }
-  .lead .bb { height:11px; border-radius:6px; position:relative; }
+  .lead .bb { height:11px; border-radius:2px; position:relative; }
   .lead .bb span { position:absolute; right:-46px; top:-3px; font-size:12.5px; font-weight:700; width:42px; }
   .rules { display:grid; gap:6px; }
   .rule { display:grid; grid-template-columns: 1.15fr 1.25fr 1fr 1fr 1fr; gap:6px; font-size:13.8px; line-height:1.32; }
-  .rule > div { border-radius:12px; padding:6px 10px; }
+  .rule > div { border-radius:6px; padding:6px 10px; }
   .rule .bet-n { background:#fff; border:1px solid var(--line); }
-  .rule .bet-n b { font-family:"Poppins"; font-size:14.5px; display:block; }
-  .rule .sig { background:#f5f3ff; }
-  .rule .sc { background:#e3f7ee; } .rule .ch { background:#fff1e1; } .rule .st { background:#ffe6ec; }
-  .rule.head > div { padding:0 10px; font-size:12.5px; font-weight:700; background:none; border:0; }
+  .rule .bet-n b { font-family:"Inter Display"; font-size:14.5px; display:block; }
+  .rule .sig { background:#f4f4f5; }
+  .rule .sc { background:#e9f6ef; } .rule .ch { background:#fbf2e6; } .rule .st { background:#fcedef; }
+  .rule.head > div { padding:0 10px; font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color: var(--ink3); background:none; border:0; }
   .rule.head .sc { color: var(--good); } .rule.head .ch { color: var(--warn); } .rule.head .st { color: var(--bad); }
   .trig { display:grid; gap:4px; }
-  .trig div { display:grid; grid-template-columns: 1fr 1.25fr; gap:10px; font-size:13.8px; line-height:1.32; padding:5px 0; border-bottom:1px solid #f0eef8; }
+  .trig div { display:grid; grid-template-columns: 1fr 1.25fr; gap:10px; font-size:13.8px; line-height:1.32; padding:5px 0; border-bottom:1px solid #eeeef0; }
   .trig div:last-child { border-bottom:0; }
   .trig b { font-weight:600; }
   .loopline { display:flex; gap:8px; align-items:center; flex-wrap:nowrap; font-size:13.5px; }
-  .loopline span { color:#fff; border-radius:999px; padding:5px 12px; white-space:nowrap; }
-  .loopline span b { font-family:"Poppins"; }
+  .loopline span { color:#fff; border-radius:6px; padding:5px 12px; white-space:nowrap; background:#0a0a0a !important; }
+  .loopline i { font-style:normal; color: var(--ink3); }
+  .loopline span b { font-family:"Inter Display"; }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -135,17 +139,17 @@
       <div>
         <h2><i></i>Why Bengaluru</h2>
         <div class="stats">
-          <div class="stat" style="background:linear-gradient(135deg,#6d4cff,#8f7bff)"><span class="n">1,106</span><span>colleges, the most of any district (Jaipur 703)</span></div>
-          <div class="stat" style="background:linear-gradient(135deg,#ec4899,#ff6a6a)"><span class="n">10 L+</span><span>tech workers: a young weekend crowd</span></div>
-          <div class="stat" style="background:linear-gradient(135deg,#ff8a3d,#f5a524)"><span class="n">10–15k</span><span>footfall at single-college fests</span></div>
+          <div class="stat"><span class="n">1,106</span><span>colleges, the most of any district (Jaipur 703)</span></div>
+          <div class="stat"><span class="n">10 L+</span><span>tech workers: a young weekend crowd</span></div>
+          <div class="stat"><span class="n">10–15k</span><span>footfall at single-college fests</span></div>
         </div>
       </div>
       <div>
         <h2><i></i>Who we target, and the pool size</h2>
-        <div class="seg"><i style="background:var(--violet)"></i><div><b>Students via 60 college clubs</b><small>86% show-up · ₹81 / visitor in 2025</small></div><em>~90k</em></div>
-        <div class="seg"><i style="background:var(--teal)"></i><div><b>Friends of registrants</b><small>Cheapest: ₹69 / visitor · 79% show-up</small></div><em>~10k</em></div>
-        <div class="seg"><i style="background:var(--blue)"></i><div><b>All Bengaluru students</b><small>1,106 colleges × ~413 enrolled</small></div><em>~4.6 L</em></div>
-        <div class="seg"><i style="background:var(--pink)"></i><div><b>Young tech professionals</b><small>Low intent: paid show-up 50% → retarget only</small></div><em>~10 L</em></div>
+        <div class="seg"><i style="background:var(--accent)"></i><div><b>Students via 60 college clubs</b><small>86% show-up · ₹81 / visitor in 2025</small></div><em>~90k</em></div>
+        <div class="seg"><i style="background:var(--accent)"></i><div><b>Friends of registrants</b><small>Cheapest: ₹69 / visitor · 79% show-up</small></div><em>~10k</em></div>
+        <div class="seg"><i style="background:#a1a1aa"></i><div><b>All Bengaluru students</b><small>1,106 colleges × ~413 enrolled</small></div><em>~4.6 L</em></div>
+        <div class="seg"><i style="background:#a1a1aa"></i><div><b>Young tech professionals</b><small>Low intent: paid show-up 50% → retarget only</small></div><em>~10 L</em></div>
         <div class="small" style="margin-top:3px">Pools are ceilings. We need ~4,200 identified people (&lt; 1% of students).</div>
       </div>
       <div>
@@ -162,20 +166,20 @@
       <div>
         <h2><i></i>Base, target, stretch (verified unique visitors)</h2>
         <div class="scen">
-          <div class="col"><div class="bar" style="height:46%; background:#c9c6dd"><span class="n">2,050</span><span>₹134 / visitor</span></div><div class="lab">2025 actual</div><div class="sub">₹2.74 L spent</div></div>
-          <div class="col"><div class="bar" style="height:57%; background:linear-gradient(180deg,#4f46e5,#6d4cff)"><span class="n">2,540</span><span>₹118 / visitor</span></div><div class="lab">Base</div><div class="sub">reallocate budget</div></div>
-          <div class="col"><div class="bar" style="height:85%; background:var(--grad)"><span class="n">2,860</span><span>₹105 / visitor</span></div><div class="lab">Target ★</div><div class="sub">+191 show-up<br/>+125 walk-ins</div></div>
-          <div class="col"><div class="bar" style="height:100%; background:linear-gradient(180deg,#ff8a3d,#f5a524)"><span class="n">3,370</span><span>₹89 / visitor</span></div><div class="lab">Stretch</div><div class="sub">+500 network regs<br/>83% show-up</div></div>
+          <div class="col"><div class="bar" style="height:46%; background:#d4d4d8; color:#0a0a0a"><span class="n">2,050</span><span>₹134 / visitor</span></div><div class="lab">2025 actual</div><div class="sub">₹2.74 L spent</div></div>
+          <div class="col"><div class="bar" style="height:57%; background:#3f3f46"><span class="n">2,540</span><span>₹118 / visitor</span></div><div class="lab">Base</div><div class="sub">reallocate budget</div></div>
+          <div class="col"><div class="bar" style="height:85%; background:var(--accent)"><span class="n">2,860</span><span>₹105 / visitor</span></div><div class="lab">Target ★</div><div class="sub">+191 show-up<br/>+125 walk-ins</div></div>
+          <div class="col"><div class="bar" style="height:100%; background:#0a0a0a"><span class="n">3,370</span><span>₹89 / visitor</span></div><div class="lab">Stretch</div><div class="sub">+500 network regs<br/>83% show-up</div></div>
         </div>
       </div>
       <div>
         <h2><i></i>Target funnel (2025 conversion rates)</h2>
         <div class="fun">
-          <div class="r"><span>Landing sessions</span><div class="t"><div class="b" style="width:100%;background:#8f7bff">29,750</div></div><span class="c">14.2% ↓</span></div>
-          <div class="r"><span>Identified people</span><div class="t"><div class="b" style="width:52%;background:var(--violet)">4,225</div></div><span class="c">77.2% ↓</span></div>
-          <div class="r"><span>Registrants</span><div class="t"><div class="b" style="width:42%;background:var(--blue)">3,263</div></div><span class="c">80% ↓</span></div>
-          <div class="r"><span>Registered visitors</span><div class="t"><div class="b" style="width:34%;background:var(--pink)">2,611</div></div><span class="c">+250</span></div>
-          <div class="r"><span><b>Verified visitors</b></span><div class="t"><div class="b" style="width:37%;background:var(--grad)">2,861</div></div><span class="c">★</span></div>
+          <div class="r"><span>Landing sessions</span><div class="t"><div class="b" style="width:100%;background:#3f3f46">29,750</div></div><span class="c">14.2% ↓</span></div>
+          <div class="r"><span>Identified people</span><div class="t"><div class="b" style="width:52%;background:#27272a">4,225</div></div><span class="c">77.2% ↓</span></div>
+          <div class="r"><span>Registrants</span><div class="t"><div class="b" style="width:42%;background:#18181b">3,263</div></div><span class="c">80% ↓</span></div>
+          <div class="r"><span>Registered visitors</span><div class="t"><div class="b" style="width:34%;background:#0a0a0a">2,611</div></div><span class="c">+250</span></div>
+          <div class="r"><span><b>Verified visitors</b></span><div class="t"><div class="b" style="width:37%;background:var(--accent)">2,861</div></div><span class="c">★</span></div>
         </div>
       </div>
       <table>
@@ -189,7 +193,7 @@
     <div class="card" style="display:flex; flex-direction:column; gap:10px">
       <h2><i></i>Where the base case comes from</h2>
       <div class="small" style="margin-top:-6px">Same ₹2.85 L media + ₹15k test reserve. New visitors = 2025 visitors × (budget ratio)<sup>0.7</sup></div>
-      <div class="div" style="gap:16px 0; font-size:15.5px; margin-top:6px">
+      <div class="div" style="gap:24px 0; font-size:15.5px; margin-top:12px">
         <span>Student Referrals <small>19→45k</small></span><div class="neg"></div><div class="pos"><div style="width:100%"></div></div><b class="v up">+228</b>
         <span>College Partnerships <small>31→60k</small></span><div class="neg"></div><div class="pos"><div style="width:99%"></div></div><b class="v up">+226</b>
         <span>Organic + Community <small>30→50k</small></span><div class="neg"></div><div class="pos"><div style="width:70%"></div></div><b class="v up">+159</b>
@@ -216,27 +220,27 @@
   </div>
 
   <div class="bets">
-    <div class="bet"><div class="hd" style="background:linear-gradient(135deg,#6d4cff,#c13fd8)"><span class="rk">1</span><b>Commitment ladder + walk-in capture</b><span class="n">+316 <small>visitors</small></span></div>
+    <div class="bet"><div class="hd"><span class="rk">1</span><b>Commitment ladder + walk-in capture</b><span class="n">+316 <small>visitors</small></span></div>
       <div class="bd"><div><span class="k">WHY</span>575 confirmed no-shows = largest pool · brochure downloaders +12.8 pts show-up</div>
         <div><span class="k">HOW</span>WhatsApp D-7/D-2/D-1 with QR pass · squad pass · ₹99 refundable deposit (paid sign-ups) · day-of campus QR</div>
         <div><span class="k">TEST · KPIs</span>50/50 holdout on paid + creator registrants · share still confirmed at T-14 · show-up lift</div>
         <div class="ice"><span>ICE</span><div class="tr"><div style="width:100%"></div></div><b>40</b></div></div></div>
-    <div class="bet"><div class="hd" style="background:linear-gradient(135deg,#2f80ed,#56b0ff)"><span class="rk">2</span><b>College-club group registration</b><span class="n">+226 <small>visitors</small></span></div>
+    <div class="bet"><div class="hd"><span class="rk">2</span><b>College-club group registration</b><span class="n">+226 <small>visitors</small></span></div>
       <div class="bd"><div><span class="k">WHY</span>Best quality channel: 86% show-up · ₹81 / visitor · groups arrive together</div>
         <div><span class="k">HOW</span>Groups of 10+ get a reserved zone and an organiser pass · 60 clubs across 1,106 colleges</div>
         <div><span class="k">TEST · KPIs</span>Pilot 10 clubs · registrants per club · show-up</div>
         <div class="ice"><span>ICE</span><div class="tr"><div style="width:53%"></div></div><b>21</b></div></div></div>
-    <div class="bet"><div class="hd" style="background:linear-gradient(135deg,#0fb5a6,#34d3b5)"><span class="rk">3</span><b>"Bring-3" referral engine</b><span class="n">+228 <small>visitors</small></span></div>
+    <div class="bet"><div class="hd"><span class="rk">3</span><b>"Bring-3" referral engine</b><span class="n">+228 <small>visitors</small></span></div>
       <div class="bd"><div><span class="k">WHY</span>Cheapest channel: ₹69 / visitor · 79% show-up · friends self-qualify</div>
         <div><span class="k">HOW</span>Fast-lane entry + food credit when 3 invited friends register</div>
         <div><span class="k">TEST · KPIs</span>Reward A/B · invites per referrer · k-factor · ₹ per referred visitor</div>
         <div class="ice"><span>ICE</span><div class="tr"><div style="width:53%"></div></div><b>21</b></div></div></div>
-    <div class="bet"><div class="hd" style="background:linear-gradient(135deg,#ff6a6a,#ff9f43)"><span class="rk">4</span><b>Ambassadors paid on attendance</b><span class="n">+240 <small>incl. organic</small></span></div>
+    <div class="bet"><div class="hd"><span class="rk">4</span><b>Ambassadors paid on attendance</b><span class="n">+240 <small>incl. organic</small></span></div>
       <div class="bd"><div><span class="k">WHY</span>₹108 / visitor · 75% show-up · pay on gate scans, not sign-ups</div>
         <div><span class="k">HOW</span>Weekly leaderboard · organic + community pages scale alongside (+159)</div>
         <div><span class="k">TEST · KPIs</span>Verified registrants per ambassador per week · cut the bottom quartile at T-4w</div>
         <div class="ice"><span>ICE</span><div class="tr"><div style="width:35%"></div></div><b>14</b></div></div></div>
-    <div class="bet"><div class="hd" style="background:linear-gradient(135deg,#f5a524,#ffcd4d); color:#3b2600"><span class="rk">5</span><b>Paid + creators: performance only</b><span class="n">−199 <small>funds +533</small></span></div>
+    <div class="bet"><div class="hd"><span class="rk">5</span><b>Paid + creators: performance only</b><span class="n">−199 <small>funds +533</small></span></div>
       <div class="bd"><div><span class="k">WHY</span>₹274–337 / visitor · 50% show-up · frees ₹77k for bets 2–4</div>
         <div><span class="k">HOW</span>Retarget form-starters and attendee lookalikes · creators paid per verified attendee (₹150 cap)</div>
         <div><span class="k">TEST · KPIs</span>≤ ₹80 per registrant · ≥ 85% still confirmed at T-14</div>
@@ -247,11 +251,11 @@
     <div class="gantt">
       <div class="gl">Owner · budget <span>(weeks before event →)</span></div>
       <div class="gh">T-10</div><div class="gh">T-9</div><div class="gh">T-8</div><div class="gh">T-7</div><div class="gh">T-6</div><div class="gh">T-5</div><div class="gh">T-4</div><div class="gh">T-3</div><div class="gh">T-2</div><div class="gh">T-1</div><div class="gh">Event</div>
-      <div class="gl" style="grid-row:2">1 Ladder <span>· Arjun · ₹15k reserve</span></div><div class="gb" style="grid-row:2;grid-column:6/13;background:linear-gradient(90deg,#6d4cff,#c13fd8)">build → holdout test (T-3) → full rollout + day-of QR</div>
-      <div class="gl" style="grid-row:3">2 Club groups <span>· Meera · ₹31k → ₹60k</span></div><div class="gb" style="grid-row:3;grid-column:2/9;background:var(--blue)">pilot 10 → read at T-6 → sign 50 more</div>
-      <div class="gl" style="grid-row:4">3 Referrals <span>· Dev · ₹19k → ₹45k</span></div><div class="gb" style="grid-row:4;grid-column:4/12;background:var(--teal)">reward A/B → scale the winning arm</div>
-      <div class="gl" style="grid-row:5">4 Ambassadors <span>· Meera, Arjun, Nisha · ₹72k → ₹105k</span></div><div class="gb" style="grid-row:5;grid-column:2/12;background:var(--orange)">recruit → weekly leaderboard → cut the bottom quartile at T-4</div>
-      <div class="gl" style="grid-row:6">5 Paid + creators <span>· Arjun, Nisha · ₹152k → ₹75k</span></div><div class="gb" style="grid-row:6;grid-column:4/11;background:#d99000">contracts → retargeting only → gate on the T-2 read</div>
+      <div class="gl" style="grid-row:2">1 Ladder <span>· Arjun · ₹15k reserve</span></div><div class="gb" style="grid-row:2;grid-column:6/13;background:#0a0a0a">build → holdout test (T-3) → full rollout + day-of QR</div>
+      <div class="gl" style="grid-row:3">2 Club groups <span>· Meera · ₹31k → ₹60k</span></div><div class="gb" style="grid-row:3;grid-column:2/9;background:#0a0a0a">pilot 10 → read at T-6 → sign 50 more</div>
+      <div class="gl" style="grid-row:4">3 Referrals <span>· Dev · ₹19k → ₹45k</span></div><div class="gb" style="grid-row:4;grid-column:4/12;background:#0a0a0a">reward A/B → scale the winning arm</div>
+      <div class="gl" style="grid-row:5">4 Ambassadors <span>· Meera, Arjun, Nisha · ₹72k → ₹105k</span></div><div class="gb" style="grid-row:5;grid-column:2/12;background:#0a0a0a">recruit → weekly leaderboard → cut the bottom quartile at T-4</div>
+      <div class="gl" style="grid-row:6">5 Paid + creators <span>· Arjun, Nisha · ₹152k → ₹75k</span></div><div class="gb" style="grid-row:6;grid-column:4/11;background:#a1a1aa">contracts → retargeting only → gate on the T-2 read</div>
     </div>
   </div>
 
@@ -259,13 +263,13 @@
     <div class="card">
       <h2><i></i>How the bets add up to 2,860</h2>
       <div class="wfall">
-        <div class="c"><div class="plot"><div class="blk" style="bottom:0%;height:71.7%;background:#c9c6dd"><span>2,050</span></div></div><div class="l">2025</div></div>
-        <div class="c"><div class="plot"><div class="blk" style="bottom:71.7%;height:7.9%;background:var(--blue)"><span>+226</span></div></div><div class="l">Clubs</div></div>
-        <div class="c"><div class="plot"><div class="blk" style="bottom:79.6%;height:8%;background:var(--teal)"><span>+228</span></div></div><div class="l">Referrals</div></div>
-        <div class="c"><div class="plot"><div class="blk" style="bottom:87.6%;height:8.4%;background:var(--orange)"><span>+240</span></div></div><div class="l">Amb. + org.</div></div>
+        <div class="c"><div class="plot"><div class="blk" style="bottom:0%;height:71.7%;background:#d4d4d8"><span>2,050</span></div></div><div class="l">2025</div></div>
+        <div class="c"><div class="plot"><div class="blk" style="bottom:71.7%;height:7.9%;background:#18181b"><span>+226</span></div></div><div class="l">Clubs</div></div>
+        <div class="c"><div class="plot"><div class="blk" style="bottom:79.6%;height:8%;background:#3f3f46"><span>+228</span></div></div><div class="l">Referrals</div></div>
+        <div class="c"><div class="plot"><div class="blk" style="bottom:87.6%;height:8.4%;background:#3f3f46"><span>+240</span></div></div><div class="l">Amb. + org.</div></div>
         <div class="c"><div class="plot"><div class="blk" style="bottom:89%;height:7%;background:var(--bad)"><span>−199</span></div></div><div class="l">Paid cut</div></div>
-        <div class="c"><div class="plot"><div class="blk" style="bottom:89%;height:11%;background:var(--violet)"><span>+316</span></div></div><div class="l">Ladder</div></div>
-        <div class="c"><div class="plot"><div class="blk" style="bottom:0%;height:100%;background:var(--grad)"><span>2,860</span></div></div><div class="l"><b>Target</b></div></div>
+        <div class="c"><div class="plot"><div class="blk" style="bottom:89%;height:11%;background:#27272a"><span>+316</span></div></div><div class="l">Ladder</div></div>
+        <div class="c"><div class="plot"><div class="blk" style="bottom:0%;height:100%;background:var(--accent)"><span>2,860</span></div></div><div class="l"><b>Target</b></div></div>
       </div>
     </div>
     <div class="card">
@@ -301,12 +305,12 @@
     <div class="callout"><span class="big">Share still confirmed at T-14</span>On 1 Apr 2025 (11 days out), only <b>Paid Social (83%)</b> and <b>Creator Partners (78%)</b> were below 85%. Both ended at <b>50% show-up</b> vs 75–86% for every other channel. Correlation across 7 campaigns = <b>0.83</b> (small sample: an early warning, not a law). The Growth Center flags it automatically.</div>
     <div class="card" style="padding:10px 16px">
       <div class="lead">
-        <div class="r" style="font-size:12.5px;color:var(--ink3)"><span></span><span><i style="display:inline-block;width:12px;height:9px;background:#b7a6ff;border-radius:2px"></i> still confirmed on 1 Apr &nbsp;&nbsp; <i style="display:inline-block;width:12px;height:9px;background:var(--pink);border-radius:2px"></i> final show-up</span></div>
-        <div class="r"><span>College Partnerships</span><div class="bars"><div class="bb" style="width:86%;background:#b7a6ff"><span>86%</span></div><div class="bb" style="width:85.6%;background:var(--pink)"><span>86%</span></div></div></div>
-        <div class="r"><span>Campus Ambassadors</span><div class="bars"><div class="bb" style="width:87.8%;background:#b7a6ff"><span>88%</span></div><div class="bb" style="width:75%;background:var(--pink)"><span>75%</span></div></div></div>
-        <div class="r"><span>Student Referrals</span><div class="bars"><div class="bb" style="width:85%;background:#b7a6ff"><span>85%</span></div><div class="bb" style="width:78.6%;background:var(--pink)"><span>79%</span></div></div></div>
-        <div class="r"><b style="color:var(--bad)">Paid Social</b><div class="bars"><div class="bb" style="width:83%;background:#b7a6ff"><span>83%</span></div><div class="bb" style="width:50%;background:var(--bad)"><span>50%</span></div></div></div>
-        <div class="r"><b style="color:var(--bad)">Creator Partners</b><div class="bars"><div class="bb" style="width:77.7%;background:#b7a6ff"><span>78%</span></div><div class="bb" style="width:50%;background:var(--bad)"><span>50%</span></div></div></div>
+        <div class="r" style="font-size:12.5px;color:var(--ink3)"><span></span><span><i style="display:inline-block;width:12px;height:9px;background:#c8c8ce;border-radius:2px"></i> still confirmed on 1 Apr &nbsp;&nbsp; <i style="display:inline-block;width:12px;height:9px;background:var(--accent);border-radius:2px"></i> final show-up</span></div>
+        <div class="r"><span>College Partnerships</span><div class="bars"><div class="bb" style="width:86%;background:#c8c8ce"><span>86%</span></div><div class="bb" style="width:85.6%;background:var(--accent)"><span>86%</span></div></div></div>
+        <div class="r"><span>Campus Ambassadors</span><div class="bars"><div class="bb" style="width:87.8%;background:#c8c8ce"><span>88%</span></div><div class="bb" style="width:75%;background:var(--accent)"><span>75%</span></div></div></div>
+        <div class="r"><span>Student Referrals</span><div class="bars"><div class="bb" style="width:85%;background:#c8c8ce"><span>85%</span></div><div class="bb" style="width:78.6%;background:var(--accent)"><span>79%</span></div></div></div>
+        <div class="r"><b style="color:var(--bad)">Paid Social</b><div class="bars"><div class="bb" style="width:83%;background:#c8c8ce"><span>83%</span></div><div class="bb" style="width:50%;background:var(--bad)"><span>50%</span></div></div></div>
+        <div class="r"><b style="color:var(--bad)">Creator Partners</b><div class="bars"><div class="bb" style="width:77.7%;background:#c8c8ce"><span>78%</span></div><div class="bb" style="width:50%;background:var(--bad)"><span>50%</span></div></div></div>
       </div>
     </div>
   </div>
@@ -342,11 +346,11 @@
   </div>
 
   <div class="loopline">
-    <b style="font-family:Poppins">Growth Center loop:</b>
-    <span style="background:linear-gradient(135deg,#6d4cff,#8f7bff)"><b>Measure</b> · campaign clock, pacing</span>
-    <span style="background:linear-gradient(135deg,#c13fd8,#ec4899)"><b>Diagnose</b> · Funnel page, heatmap</span>
-    <span style="background:linear-gradient(135deg,#ff6a6a,#ff9f43)"><b>Decide</b> · simulator + these thresholds as settings</span>
-    <span style="background:linear-gradient(135deg,#0fb5a6,#34d3b5)"><b>Execute</b> · copilot drafts tasks you confirm</span>
+    <b style="font-family:'Inter Display'">Growth Center loop:</b>
+    <span><b>Measure</b> · campaign clock, pacing</span>
+    <span><b>Diagnose</b> · Funnel page, heatmap</span>
+    <span><b>Decide</b> · simulator + these thresholds as settings</span>
+    <span><b>Execute</b> · copilot drafts tasks you confirm</span>
   </div>
   <div class="foot"><span>Thresholds start from 2025 portfolio averages (₹142 / attributed visitor · 68.8% show-up · 89% still confirmed); revisit after two weekly reads.</span><span>Satvik Pratap Singh · github.com/satvik1a1/campusfest-growth-center</span></div>
 </section>
