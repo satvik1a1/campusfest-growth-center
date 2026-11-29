@@ -1,6 +1,6 @@
 # CampusFest Growth Center: attendee growth command center
 
-**RISA Labs · Growth APM assignment · Challenge A (Attendee Growth) · Satvik Pratap Singh (Roll No. 2280709881, IIT Kanpur)**
+**RISA Labs · Growth APM assignment · Challenge A (Attendee Growth) · Satvik Pratap Singh (Roll No. 228070981, IIT Kanpur)**
 
 | Deliverable | Link |
 |---|---|
