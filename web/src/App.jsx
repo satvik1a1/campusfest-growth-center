@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { LuLayoutDashboard, LuMegaphone, LuStethoscope, LuScale, LuListTodo, LuTable2, LuSparkles, LuRefreshCw, LuGithub } from "react-icons/lu";
+import { LuFilter, LuLayoutDashboard, LuMegaphone, LuStethoscope, LuScale, LuListTodo, LuTable2, LuSparkles, LuRefreshCw, LuGithub } from "react-icons/lu";
 import { useApp } from "./state.jsx";
 import { Toasts } from "./ui.jsx";
 import Copilot from "./Copilot.jsx";
 import Overview from "./pages/Overview.jsx";
+import Funnel from "./pages/Funnel.jsx";
 import Campaigns from "./pages/Campaigns.jsx";
 import Diagnose from "./pages/Diagnose.jsx";
 import Plan from "./pages/Plan.jsx";
@@ -12,6 +13,7 @@ import DataPage from "./pages/DataPage.jsx";
 
 const PAGES = [
   { id: "overview", label: "Overview", Icon: LuLayoutDashboard, C: Overview, job: "Measure" },
+  { id: "funnel", label: "Funnel", Icon: LuFilter, C: Funnel, job: "Measure" },
   { id: "campaigns", label: "Campaigns", Icon: LuMegaphone, C: Campaigns, job: "Measure" },
   { id: "diagnose", label: "Diagnose", Icon: LuStethoscope, C: Diagnose, job: "Diagnose" },
   { id: "plan", label: "Plan", Icon: LuScale, C: Plan, job: "Decide" },
@@ -53,7 +55,7 @@ export default function App() {
         </ul>
         <div className="side-foot">
           <a href="https://github.com/satvik1a1/campusfest-growth-center" target="_blank" rel="noreferrer"><LuGithub aria-hidden /> Source &amp; README</a>
-          <p>Synthetic data from the RISA Labs Growth APM brief. Built by Anany Dev Choudhary.</p>
+          <p>Synthetic data from the RISA Labs Growth APM brief. Built by Satvik Pratap Singh, IIT Kanpur.</p>
         </div>
       </nav>
 

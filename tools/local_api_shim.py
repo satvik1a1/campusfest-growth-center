@@ -7,7 +7,7 @@ from urllib.parse import urlparse, parse_qsl
 import os
 
 PSQL = ["psql", "-h", "/tmp/pg", "-p", "5433", "-U", "postgres", "-d", "fest", "-At", "-v", "ON_ERROR_STOP=1"]
-SCALAR = {"kpi_summary", "data_quality", "default_as_of", "reset_demo", "cutoff_ts", "setting"}
+SCALAR = {"kpi_summary", "data_quality", "funnel_deep_dive", "default_as_of", "reset_demo", "cutoff_ts", "setting"}
 STATIC = sys.argv[1] if len(sys.argv) > 1 else None
 
 def lit(v):

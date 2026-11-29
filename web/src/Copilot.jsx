@@ -9,6 +9,7 @@ const SUGGESTIONS = [
   "Where is the biggest funnel leak right now, and what is it costing us in visitors?",
   "Which campaign should we cut, and where should that money go instead?",
   "Compare Paid Social and Student Referrals on cost per verified visitor.",
+  "Walk me through the funnel stage by stage: where do we lose the most people?",
   "How did registrations pace against the revised plan in March?",
   "Create a task to fix Creator Partners no-shows before the event.",
   "What was the average age of people who attended?",

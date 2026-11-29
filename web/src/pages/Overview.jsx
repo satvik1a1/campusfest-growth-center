@@ -39,9 +39,9 @@ function Funnel({ k }) {
     { label: "Landing sessions", v: a.landing_page_sessions, conv: a.landing_page_sessions / a.clicks, convLabel: "per click" },
   ];
   const people = [
-    { label: "Identified people", v: a.identified_people, sub: "external, de-duplicated" },
-    { label: "Registrants", v: a.registrants, conv: a.registrants / a.identified_people, convLabel: "registered" },
-    { label: "Confirmed now", v: a.confirmed, conv: a.confirmed / a.registrants, convLabel: "still confirmed", sub: `${num(a.cancelled)} cancelled · ${num(a.waitlisted)} waitlisted` },
+    { label: "Identified people", v: a.identified_people, sub: "external, de-duplicated", color: "var(--c-indigo)" },
+    { label: "Registrants", v: a.registrants, conv: a.registrants / a.identified_people, convLabel: "registered", color: "var(--c-blue)" },
+    { label: "Confirmed now", v: a.confirmed, conv: a.confirmed / a.registrants, convLabel: "still confirmed", color: "var(--c-pink)", sub: `${num(a.cancelled)} cancelled · ${num(a.waitlisted)} waitlisted` },
   ];
   return (
     <div className="funnel" aria-label="Attendee funnel">
@@ -63,7 +63,7 @@ function Funnel({ k }) {
           {people.map((s) => (
             <React.Fragment key={s.label}>
               {s.conv != null && <div className="funnel-conv"><b>{pct(s.conv)}</b><span>{s.convLabel}</span></div>}
-              <div className="funnel-stage"><div className="fs-v">{num(s.v)}</div><div className="fs-l">{s.label}</div>{s.sub && <div className="fs-s">{s.sub}</div>}</div>
+              <div className="funnel-stage" style={{ "--st": s.color }}><div className="fs-v">{num(s.v)}</div><div className="fs-l">{s.label}</div>{s.sub && <div className="fs-s">{s.sub}</div>}</div>
             </React.Fragment>
           ))}
           <div className="funnel-conv"><b>{pct(k.rates.registrant_show_up)}</b><span>of registrants came</span></div>
@@ -98,7 +98,7 @@ export default function Overview({ go }) {
         mk("vg", "Visitor goal", "var(--s1-soft)", (r) => goalAt(targets.data, r.day, "unique_external_visitors_goal"), true),
       ],
       spend: [
-        mk("sp", "Spend (cumulative, net)", "var(--s3)", (r) => +r.cum_spend_inr),
+        mk("sp", "Spend (cumulative, net)", "var(--c-teal)", (r) => +r.cum_spend_inr),
         mk("bg", "Approved budget", "var(--ink-3)", (r) => goalAt(targets.data, r.day, "marketing_budget_inr"), true),
       ],
     };
@@ -134,7 +134,7 @@ export default function Overview({ go }) {
         <Note>Projection = registrants + 14-day run-rate × {k.days_to_event} days, then confirmed × {pct(k.projection.assumptions.show_up_rate_confirmed, 0)} assumed show-up + {num(k.projection.assumptions.expected_walk_ins)} walk-ins (capped at {num(k.projection.assumptions.venue_capacity_unique)}). Edit these assumptions in Plan.</Note>
       )}
 
-      <Card title="Funnel" sub="Platform counts are anonymous events; everything right of the divider is distinct external people.">
+      <Card title="Funnel" sub="Platform counts are anonymous events; everything below the dashed line is distinct external people.">
         <Funnel k={k} />
       </Card>
 

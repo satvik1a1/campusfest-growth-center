@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { scaleLinear, scaleTime, scaleBand, scaleSqrt } from "d3-scale";
-import { line as d3line, curveMonotoneX } from "d3-shape";
+import { line as d3line, area as d3area, curveMonotoneX } from "d3-shape";
 import { shortDate } from "./format.js";
 
 function useWidth() {
@@ -42,6 +42,8 @@ export function LineChart({ series, height = 260, yFormat = (v) => v, markers = 
   const x = useMemo(() => scaleTime().domain([toDate(xs[0] ?? "2025-01-15"), toDate(xs[xs.length - 1] ?? "2025-04-20")]).range([m.l, width - m.r]), [xs[0], xs[xs.length - 1], width]);
   const y = useMemo(() => scaleLinear().domain([0, Math.max(1, ...all) * 1.08]).nice().range([height - m.b, m.t]), [all.length, Math.max(1, ...all), height]);
   const path = (pts) => d3line().defined((p) => p.y !== null && p.y !== undefined).x((p) => x(toDate(p.x))).y((p) => y(p.y)).curve(curveMonotoneX)(pts);
+  const areaPath = (pts) => d3area().defined((p) => p.y !== null && p.y !== undefined).x((p) => x(toDate(p.x))).y0(y(0)).y1((p) => y(p.y)).curve(curveMonotoneX)(pts);
+  const uid = useMemo(() => Math.random().toString(36).slice(2, 8), []);
   const ticks = x.ticks(Math.max(2, Math.floor(width / 110)));
 
   const onMove = (e) => {
@@ -73,8 +75,18 @@ export function LineChart({ series, height = 260, yFormat = (v) => v, markers = 
               <text x={x(toDate(mk.x)) + 4} y={m.t + 10} className="axis marker-label">{mk.label}</text>
             </g>
           ))}
+          <defs>
+            {series.filter((s) => !s.dash).map((s) => (
+              <linearGradient key={s.key} id={`g-${uid}-${s.key}`} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor={s.color} stopOpacity="0.22" /><stop offset="100%" stopColor={s.color} stopOpacity="0" />
+              </linearGradient>
+            ))}
+          </defs>
+          {series.filter((s) => !s.dash).map((s) => (
+            <path key={"a" + s.key} d={areaPath(s.points)} fill={`url(#g-${uid}-${s.key})`} />
+          ))}
           {series.map((s) => (
-            <path key={s.key} d={path(s.points)} fill="none" stroke={s.color} strokeWidth={s.dash ? 1.5 : 2} strokeDasharray={s.dash ? "5 4" : undefined} />
+            <path key={s.key} d={path(s.points)} fill="none" stroke={s.color} strokeWidth={s.dash ? 1.5 : 2.5} strokeDasharray={s.dash ? "5 4" : undefined} strokeLinecap="round" />
           ))}
           {hover !== null && (
             <g>
@@ -99,7 +111,7 @@ export function LineChart({ series, height = 260, yFormat = (v) => v, markers = 
 }
 
 /** Vertical bar chart with per-bar tooltip. */
-export function BarChart({ data, height = 220, yFormat = (v) => v, color = "var(--s1)", legend, refLine }) {
+export function BarChart({ data, height = 220, yFormat = (v) => v, color = "var(--s1)", legend, refLine, valueLabels }) {
   const [ref, width] = useWidth();
   const [hover, setHover] = useState(null);
   const m = { t: 12, r: 12, b: 26, l: 52 };
@@ -132,7 +144,8 @@ export function BarChart({ data, height = 220, yFormat = (v) => v, color = "var(
               <g key={d.label} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
                 <rect x={bx - x.step() * 0.14} y={m.t} width={x.step()} height={height - m.b - m.t} fill="transparent" />
                 <path d={pathD} fill={d.color || color} opacity={hover === null || hover === i ? 1 : 0.55} />
-                {i % every === 0 && <text x={bx + bw / 2} y={height - 6} textAnchor="middle" className="axis">{d.short ?? d.label}</text>}
+                {(valueLabels || i % every === 0) && <text x={bx + bw / 2} y={height - 6} textAnchor="middle" className="axis">{d.short ?? d.label}</text>}
+                {valueLabels && <text x={bx + bw / 2} y={top - 6} textAnchor="middle" className="bar-label">{yFormat(v)}</text>}
               </g>
             );
           })}
