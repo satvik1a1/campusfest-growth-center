@@ -11,7 +11,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const MODELS = (Deno.env.get("GEMINI_MODELS") ??
-  "gemini-2.5-flash,gemini-3.5-flash,gemini-3-flash-preview,gemini-2.5-flash-lite").split(",").map((s) => s.trim()).filter(Boolean);
+  "gemini-3-flash-preview,gemini-3.5-flash,gemini-2.5-flash,gemini-2.5-flash-lite").split(",").map((s) => s.trim()).filter(Boolean);
 
 const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
 
@@ -194,6 +194,7 @@ Deno.serve(async (req) => {
   const defaultAsOf = await rpc("default_as_of", {});
   const system = SYSTEM_PROMPT
     .replace("{{AS_OF}}", asOf ?? `${defaultAsOf} (latest data)`)
+    .replaceAll("{{AS_OF_DATE}}", asOf ?? String(defaultAsOf))
     .replace("{{TODAY}}", new Date().toISOString().slice(0, 10));
 
   const contents: any[] = history.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));

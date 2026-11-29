@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CampusFest Bengaluru — Attendee Growth Strategy — Anany Dev Choudhary</title>
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  :root { --ink:#172033; --ink2:#485266; --ink3:#7b8496; --line:#e1e3de; --bg:#f1f2ee; --brand:#e8a317; --brand-soft:#fff4d8;
+          --good:#13804a; --good-bg:#e5f4ec; --bad:#c33434; --bad-bg:#fbe8e8; --warn:#a86400; --warn-bg:#fdf1dc; --s1:#257de0; --s2:#f47230; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 13.4px/1.34 "IBM Plex Sans", "Inter", system-ui, sans-serif; color: var(--ink); background:#ddd; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width:1600px; height:900px; background: var(--bg); position: relative; overflow:hidden; page-break-after: always; padding: 24px 40px 16px; display:flex; flex-direction:column; gap: 9px; }
+  .slide::before { content:""; position:absolute; left:0; top:0; bottom:0; width:10px; background: var(--ink); }
+  .top { display:flex; justify-content:space-between; align-items:flex-end; gap: 24px; }
+  .kicker { font-size:13px; font-weight:600; color: var(--ink3); }
+  h1 { font-family:"Bricolage Grotesque", "Inter Display", "Inter", sans-serif; font-size:31px; line-height:1.08; margin:2px 0 0; letter-spacing:-0.02em; }
+  h2 { font-family:"Bricolage Grotesque", "Inter Display", "Inter", sans-serif; font-size:15.5px; margin:0 0 5px; letter-spacing:-0.01em; }
+  .by { text-align:right; font-size:13px; color: var(--ink2); }
+  .by b { display:block; font-size:16px; color: var(--ink); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+  .grid { display:grid; gap:10px; }
+  .muted { color: var(--ink3); }
+  .src { font-size:11px; color: var(--ink3); }
+  table { border-collapse: collapse; width:100%; font-variant-numeric: tabular-nums; }
+  th { text-align:left; font-size:10.8px; font-weight:600; color: var(--ink3); padding:3px 6px; border-bottom:1px solid var(--line); background:#f7f8f5; }
+  td { padding:3.2px 6px; border-bottom:1px solid #eceee9; vertical-align: top; }
+  .num { text-align:right; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:5px; font-size:11.5px; font-weight:700; }
+  .t-scale { background: var(--good-bg); color: var(--good); } .t-stop { background: var(--bad-bg); color: var(--bad); } .t-fix { background: var(--warn-bg); color: var(--warn); }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; font-size:11px; color: var(--ink3); }
+  /* slide 1 */
+  .targets { display:grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 12px; }
+  .tgt { background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 14px; }
+  .tgt .n { font-family:"Bricolage Grotesque", "Inter Display", "Inter", sans-serif; font-size:34px; font-weight:800; line-height:1; letter-spacing:-0.03em; }
+  .tgt.main { background: var(--brand); border-color: var(--brand); color:#2b1d00; }
+  .tgt .l { font-weight:700; font-size:14px; margin-top:4px; } .tgt .d { font-size:11.8px; margin-top:3px; }
+  .funnel td.num, .funnel th.num { width: 92px; }
+  .funnel tr.hl td { font-weight:700; background:#fffaf0; }
+  ul { margin:2px 0 0; padding-left:17px; } li { margin:2px 0; }
+  .bar { height:7px; border-radius:3px; background: var(--s1); display:inline-block; vertical-align:middle; }
+  /* slide 2 */
+  .bets td { font-size:11.8px; line-height:1.28; }
+  .rank { font-family:"Bricolage Grotesque", "Inter Display", "Inter", sans-serif; font-size:20px; font-weight:800; color: var(--ink); width: 34px; }
+  .bets td.what { width: 450px; } .bets td:nth-child(3) { width: 96px; white-space: nowrap; } .bets td:last-child { width: 86px; white-space: nowrap; }
+  .bets b.t { font-size:13.2px; }
+  .plus { font-family:"Bricolage Grotesque", "Inter Display", "Inter", sans-serif; font-size:17px; font-weight:800; }
+  .reject { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .reject div { background:#fff; border:1px dashed #cfd3cc; border-radius:10px; padding:6px 9px; font-size:11.8px; }
+  /* slide 3 */
+  .rules td { font-size:12.4px; }
+  .rules td.k { width: 210px; }
+  .rules th:nth-child(4) { color: var(--good); } .rules th:nth-child(5) { color: var(--warn); } .rules th:nth-child(6) { color: var(--bad); }
+  .loop { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .loop div { background:#fff; border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:12.6px; }
+  .loop b { display:block; font-size:13.5px; }
+  .callout { background: var(--ink); color:#fff; border-radius:12px; padding:12px 16px; font-size:13.5px; }
+  .callout b { color: var(--brand); }
+  .gantt { display:grid; grid-template-columns: 150px repeat(11, 1fr); gap: 3px 3px; align-items:center; font-size:11.5px; }
+  .gh { color: var(--ink3); font-weight:600; text-align:center; font-size:11px; }
+  .gl { font-weight:600; font-size:12px; }
+  .gb { color:#fff; border-radius:5px; padding:1px 8px; font-size:11.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ============================== SLIDE 1 ============================== -->
+<section class="slide">
+  <div class="top">
+    <div>
+      <div class="kicker">Challenge A · Attendee growth · Slide 1 of 3 — How high can we aim?</div>
+      <h1>CampusFest Bengaluru: 2,860 verified visitors on the same ₹3 L budget (+40%)</h1>
+    </div>
+    <div class="by"><b>Anany Dev Choudhary</b>Dual Degree, Electrical Engineering, IIT Kanpur<br/>RISA Labs · Growth APM assignment</div>
+  </div>
+
+  <div class="targets">
+    <div class="tgt"><div class="n">2,540</div><div class="l">Base case · 2025 conversion rates</div>
+      <div class="d">Same ₹2.85 L media, moved to the channels with the lowest cost per verified visitor; diminishing returns (visitors ∝ budget<sup>0.7</sup>). ₹118 / visitor.</div></div>
+    <div class="tgt main"><div class="n">2,860 target</div><div class="l">Base + attendance ops (commit to this number)</div>
+      <div class="d">Registered show-up 74% → 80% via the commitment & reminder ladder (+191) and walk-in capture 125 → 250 (+125). ₹105 / visitor. 2025 actual: 2,050 at ₹134.</div></div>
+    <div class="tgt"><div class="n">3,370</div><div class="l">Stretch</div>
+      <div class="d">+500 registrants from referral and club-group network effects, show-up 83% (College Partnerships already hit 86% in 2025). ₹89 / visitor.</div></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 1.02fr 1.25fr; flex:1; min-height:0">
+    <div class="grid" style="grid-template-rows: auto auto 1fr">
+      <div class="card">
+        <h2>Why Bengaluru</h2>
+        <ul>
+          <li><b>Densest student market in India:</b> Bengaluru Urban has 1,106 colleges, the most of any district (Jaipur 703, Hyderabad 491). AISHE 2021-22.</li>
+          <li><b>Second audience on weekends:</b> 10 lakh+ tech workers (CBRE 2025), a young base that already pays for gigs and fests.</li>
+          <li><b>Demand is proven:</b> single-college fests draw 10,000–15,000 (Mount Carmel's Cul-Ah, Esplendida). We need under 3,500 uniques.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Who we target, and how big the pool is</h2>
+        <table>
+          <tr><th>Segment</th><th class="num">Pool</th><th>Why prioritise</th></tr>
+          <tr><td><b>Students via college clubs</b> (60 partner colleges)</td><td class="num">~90k</td><td>86% show-up, ₹81 / visitor in 2025; groups arrive together</td></tr>
+          <tr><td><b>Friends of registrants</b> (3.3k registrants × 3 invites)</td><td class="num">~10k</td><td>Cheapest channel: ₹69 / visitor, 79% show-up</td></tr>
+          <tr><td><b>All Bengaluru students</b> (ambassadors, search, communities)</td><td class="num">~4.6 L</td><td>1,106 colleges × ~413 average enrolment (AISHE)</td></tr>
+          <tr><td><b>Young tech professionals</b> (retargeting only)</td><td class="num">~10 L</td><td>Large but low intent: paid show-up was 50% in 2025</td></tr>
+        </table>
+        <div class="src">Pools are reach ceilings, not forecasts. The plan needs ~4,200 identified people, under 1% of the student pool.</div>
+      </div>
+      <div class="card">
+        <h2>Capacity and cost constraints</h2>
+        <ul>
+          <li>35% of 2025 visitors came on both days → <b>2,300 daily entries</b> needed at stretch. Book a 2,500/day venue; the 2025 waitlist (88) shows capacity will bind.</li>
+          <li>Paid Social and Creator Partners cost ₹274–₹337 per visitor vs ₹69–₹108 for peer channels. Shifting that money is the biggest lever.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Funnel model: reach → registration → verified attendance</h2>
+      <table class="funnel">
+        <tr><th>Stage (rates from the 2025 dataset)</th><th class="num">2025 actual</th><th class="num">Base</th><th class="num">Target</th><th class="num">Stretch</th></tr>
+        <tr><td>Landing sessions (anonymous)</td><td class="num">24,645</td><td class="num">29,750</td><td class="num">29,750</td><td class="num">34,300</td></tr>
+        <tr><td>Identified people · 14.2% of sessions</td><td class="num">3,625</td><td class="num">4,225</td><td class="num">4,225</td><td class="num">4,870</td></tr>
+        <tr><td>Registrants · 77.2% of identified</td><td class="num">2,800</td><td class="num">3,263</td><td class="num">3,263</td><td class="num">3,763</td></tr>
+        <tr><td>Registered show-up (verified ÷ registrants)</td><td class="num">68.8%</td><td class="num">74.1%</td><td class="num">80%</td><td class="num">83%</td></tr>
+        <tr><td>Registered verified visitors</td><td class="num">1,925</td><td class="num">2,419</td><td class="num">2,611</td><td class="num">3,124</td></tr>
+        <tr><td>+ Walk-ins (verified, unregistered)</td><td class="num">125</td><td class="num">125</td><td class="num">250</td><td class="num">250</td></tr>
+        <tr class="hl"><td>Verified unique visitors</td><td class="num">2,050</td><td class="num">2,544</td><td class="num">2,861</td><td class="num">3,374</td></tr>
+        <tr><td>Cost per verified visitor (₹3 L incl. ₹15k test reserve)</td><td class="num">₹134</td><td class="num">₹118</td><td class="num">₹105</td><td class="num">₹89</td></tr>
+      </table>
+      <h2 style="margin-top:12px">Budget moves behind the base case (₹ thousands, visitors at budget<sup>0.7</sup>)</h2>
+      <table>
+        <tr><th>Channel</th><th class="num">2025 spend → plan</th><th class="num">₹ / visitor 2025</th><th class="num">Visitors 2025 → plan</th><th class="num">Δ</th></tr>
+        <tr><td>Student Referrals <span class="tag t-scale">Scale</span></td><td class="num">19 → 45</td><td class="num">69</td><td class="num">275 → 503</td><td class="num">+228</td></tr>
+        <tr><td>College Partnerships <span class="tag t-scale">Scale</span></td><td class="num">31 → 60</td><td class="num">81</td><td class="num">385 → 611</td><td class="num">+226</td></tr>
+        <tr><td>Organic Search + Community <span class="tag t-scale">Scale</span></td><td class="num">30 → 50</td><td class="num">72–97</td><td class="num">360 → 519</td><td class="num">+159</td></tr>
+        <tr><td>Campus Ambassadors <span class="tag t-scale">Scale</span></td><td class="num">42 → 55</td><td class="num">108</td><td class="num">390 → 471</td><td class="num">+81</td></tr>
+        <tr><td>Paid Social <span class="tag t-fix">Retarget only</span></td><td class="num">93 → 50</td><td class="num">274</td><td class="num">340 → 220</td><td class="num">−120</td></tr>
+        <tr><td>Creator Partners <span class="tag t-stop">Pay per attendee</span></td><td class="num">59 → 25</td><td class="num">337</td><td class="num">175 → 96</td><td class="num">−79</td></tr>
+      </table>
+      <div class="src" style="margin-top:6px">Sourced: every 2025 figure is computed from the provided dataset (deduplicated, latest status, admitted + verified only). Assumed: budget elasticity 0.7, show-up lifts, walk-in capture, the +500 network registrants. All of these assumptions can be edited in the Growth Center.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: AISHE 2021-22 via The Hindu / Careers360; CBRE Global Tech Talent Guidebook 2025; Times of India and Citizen Matters (fest footfall). Full working in README.</span><span>Growth Center: campusfest-growth-center-eta-ivory.vercel.app</span></div>
+</section>
+
+<!-- ============================== SLIDE 2 ============================== -->
+<section class="slide">
+  <div class="top">
+    <div>
+      <div class="kicker">Slide 2 of 3 — Where will we place our bets?</div>
+      <h1>Double down on commitment and peer channels; make paid reach earn its place</h1>
+    </div>
+    <div class="by"><b>Ranking: ICE (Impact × Confidence ÷ Effort)</b>Impact = incremental verified visitors<br/>Confidence = strength of evidence in the 2025 data</div>
+  </div>
+
+  <div class="card" style="padding:8px 10px">
+    <table class="bets">
+      <tr><th></th><th>Bet and why it works</th><th class="num">+ Visitors</th><th>Budget · owner · timeline</th><th>Test and KPIs</th><th class="num">ICE</th></tr>
+      <tr>
+        <td class="rank">1</td>
+        <td class="what"><b class="t">Commitment & reminder ladder + walk-in capture</b><br/>575 confirmed registrants never arrived in 2025, the largest recoverable pool. WhatsApp D-7/D-2/D-1 with a QR pass and calendar hold, a "squad" pass, ₹99 refundable deposit for paid-channel sign-ups, day-of campus QR for walk-ins.</td>
+        <td class="num"><span class="plus">+316</span><br/><span class="muted">191 show-up<br/>125 walk-in</span></td>
+        <td>₹15k WhatsApp/SMS from reserve · Arjun (ops) · build T-6w, run T-21d → event</td>
+        <td>50/50 holdout on Paid + Creator registrants. KPIs: share still confirmed at T-14, reminder read rate, show-up vs holdout</td>
+        <td class="num"><b>9×9÷2 = 40</b></td>
+      </tr>
+      <tr>
+        <td class="rank">2</td>
+        <td class="what"><b class="t">College-club group registration</b><br/>The best 2025 channel on quality: 86% show-up at ₹81 per visitor. Clubs bring groups, groups show up. Groups of 10+ get a reserved zone and an organiser pass.</td>
+        <td class="num"><span class="plus">+226</span></td>
+        <td>₹31k → ₹60k · Meera · sign 60 clubs T-10w → T-4w</td>
+        <td>Pilot 10 clubs first. KPIs: registrants per club, share still confirmed, show-up</td>
+        <td class="num"><b>8×8÷3 = 21</b></td>
+      </tr>
+      <tr>
+        <td class="rank">3</td>
+        <td class="what"><b class="t">"Bring-3" referral engine</b><br/>Cheapest channel (₹69 / visitor, 79% show-up). Friends of registrants are high-intent and self-qualify. Fast-lane entry plus a food credit when 3 invited friends register.</td>
+        <td class="num"><span class="plus">+228</span></td>
+        <td>₹19k → ₹45k (rewards) · Dev · live from first registration, T-8w</td>
+        <td>A/B reward (fast-lane vs ₹100 credit). KPIs: invites per referrer, k-factor, ₹ per verified referred visitor</td>
+        <td class="num"><b>8×8÷3 = 21</b></td>
+      </tr>
+      <tr>
+        <td class="rank">4</td>
+        <td class="what"><b class="t">Ambassadors paid on verified attendance</b><br/>₹108 / visitor, 75% show-up. Switch payouts from sign-ups to gate scans and run a weekly leaderboard. Organic + community pages (+159) scale alongside.</td>
+        <td class="num"><span class="plus">+240</span><br/><span class="muted">81 ambassadors<br/>159 org + comm</span></td>
+        <td>₹72k → ₹105k · Meera, Arjun, Nisha · T-10w → event</td>
+        <td>KPIs: verified registrants per ambassador per week, show-up by ambassador; drop the bottom quartile at T-4w</td>
+        <td class="num"><b>6×7÷3 = 14</b></td>
+      </tr>
+      <tr>
+        <td class="rank">5</td>
+        <td class="what"><b class="t">Rebuild paid reach as performance-only</b><br/>Paid Social becomes retargeting of form-starters and lookalikes of 2025 attendees. Creators are paid per verified attendee (₹150 cap). This frees ₹77k for bets 2–4.</td>
+        <td class="num"><span class="plus">−199</span><br/><span class="muted">funds +533<br/>elsewhere</span></td>
+        <td>₹152k → ₹75k · Arjun, Nisha · contracts by T-8w</td>
+        <td>KPIs: ₹ per registrant ≤ ₹80, share still confirmed ≥ 85% at T-14; unique creator QR codes</td>
+        <td class="num"><b>5×6÷2 = 15</b></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 1.15fr 1fr">
+    <div class="card">
+      <h2>How the bets add up and interact</h2>
+      <ul>
+        <li><b>Reconciles to slide 1:</b> 2,050 + 494 (bets 2–5 reallocation) + 316 (bet 1) = <b>2,860</b>. The stretch adds +500 network registrants that bets 2 and 3 can trigger.</li>
+        <li><b>Dependencies:</b> bet 1 needs WhatsApp opt-in on the form by T-8w; bet 2 needs venue zones reserved before clubs sign.</li>
+        <li><b>Overlap:</b> referrals and clubs reach the same campuses, so people are deduplicated on person_id and credited to one campaign only.</li>
+        <li><b>Biggest risk:</b> peer channels saturate. That is why the model uses budget<sup>0.7</sup>, caps any channel at 2.5× its 2025 spend, and keeps ₹15k for tests.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>What we deliberately won't do</h2>
+      <div class="reject">
+        <div><b>Celebrity headliner</b><br/>₹5 L+ and capacity risk. Lifts reach, not verified show-up.</div>
+        <div><b>Broad influencer buys</b><br/>Creator traffic showed up 50% of the time; pay only per attendee.</div>
+        <div><b>Free-pass giveaways</b><br/>Zero-cost passes create no commitment, so no-shows rise.</div>
+        <div><b>Outdoor / print</b><br/>No attribution, so we couldn't run scale or stop rules on it.</div>
+      </div>
+      <div class="src" style="margin-top:6px">ICE scores are judgement calls; confidence is highest where 2025 has ≥ 350 registrants per channel.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Execution timeline (weeks before the event)</h2>
+    <div class="gantt">
+      <div class="gh"></div><div class="gh">T-10</div><div class="gh">T-9</div><div class="gh">T-8</div><div class="gh">T-7</div><div class="gh">T-6</div><div class="gh">T-5</div><div class="gh">T-4</div><div class="gh">T-3</div><div class="gh">T-2</div><div class="gh">T-1</div><div class="gh">Event</div>
+      <div class="gl" style="grid-row:2; grid-column:1">1 Ladder + walk-ins</div><div class="gb" style="grid-row:2; grid-column: 6 / 13; background: var(--ink)">build → holdout test (T-3) → full rollout + day-of QR</div>
+      <div class="gl" style="grid-row:3; grid-column:1">2 Club groups</div><div class="gb" style="grid-row:3; grid-column: 2 / 9; background:#257de0">pilot 10 → read at T-6 → sign 50 more</div>
+      <div class="gl" style="grid-row:4; grid-column:1">3 Bring-3 referrals</div><div class="gb" style="grid-row:4; grid-column: 4 / 12; background:#00a383">reward A/B → scale the winning arm</div>
+      <div class="gl" style="grid-row:5; grid-column:1">4 Ambassadors</div><div class="gb" style="grid-row:5; grid-column: 2 / 12; background:#6a4ce2">recruit → weekly leaderboard → cut bottom quartile at T-4</div>
+      <div class="gl" style="grid-row:6; grid-column:1">5 Paid + creators</div><div class="gb" style="grid-row:6; grid-column: 4 / 11; background:#f47230">contracts → retargeting only → gate on T-2 read</div>
+    </div>
+  </div>
+  <div class="foot"><span>All 2025 unit economics are computed live in the Growth Center (Campaigns and Diagnose pages); the reallocation is reproducible in Plan → Budget simulator.</span><span>Anany Dev Choudhary</span></div>
+</section>
+
+<!-- ============================== SLIDE 3 ============================== -->
+<section class="slide">
+  <div class="top">
+    <div>
+      <div class="kicker">Slide 3 of 3 — How will we know what's working?</div>
+      <h1>Watch the leading signal (share still confirmed), and pre-commit the scale, fix and stop rules</h1>
+    </div>
+    <div class="by"><b>Decisions every Monday</b>from the Growth Center<br/>T-10 weeks → event day</div>
+  </div>
+
+  <div class="callout"><b>Evidence for the leading indicator:</b> on 1 Apr 2025, 11 days before the event, Paid Social (83%) and Creator Partners (78%) were the only channels with less than 85% of registrants still confirmed. Both finished at 50% show-up against 75–86% for the rest. Across the 7 campaigns, the pre-event confirmed share correlates 0.83 with final show-up. That is a strong correlation, but only 7 data points, so treat it as an early warning rather than a law. The Growth Center flags this automatically before the event.</div>
+
+  <div class="card" style="padding:8px 10px">
+    <table class="rules">
+      <tr><th>Bet · critical variable · biggest risk</th><th>Early signal (by when)</th><th>Read with</th><th>Scale if</th><th>Change if</th><th>Stop if</th></tr>
+      <tr><td class="k"><b>1 Reminder ladder</b><br/>show-up of confirmed · deposit hurts sign-ups</td><td>Read rate ≥ 70% on D-7; still-confirmed ≥ 88% at T-14</td><td>Holdout, n ≥ 300 per arm</td><td>Show-up +8 pts vs holdout → roll out to all channels</td><td>+3 to 8 pts → change copy and timing, drop the deposit</td><td>&lt; +3 pts, or registrations fall &gt; 10% with the deposit</td></tr>
+      <tr><td class="k"><b>2 Club groups</b><br/>registrants per club · organiser bandwidth</td><td>First 10 clubs average ≥ 25 registrants by T-6w</td><td>Pilot vs plan</td><td>≥ 25 per club and ≥ 88% still confirmed → sign 30 more clubs</td><td>10 to 25 → add an organiser incentive and a group QR</td><td>&lt; 10 per club after 3 weeks</td></tr>
+      <tr><td class="k"><b>3 Bring-3 referrals</b><br/>k-factor · reward fraud and duplicates</td><td>≥ 25% of registrants invite someone in week 1</td><td>Reward A/B</td><td>₹ per verified visitor ≤ ₹90 → raise the reward cap</td><td>₹90 to ₹150 → switch to the cheaper reward arm</td><td>&gt; ₹150, or duplicate rate &gt; 5%</td></tr>
+      <tr><td class="k"><b>4 Ambassadors</b><br/>verified registrants per ambassador · fake sign-ups</td><td>Weekly leaderboard; top quartile ≥ 30 by T-6w</td><td>Per ambassador</td><td>Cost index ≤ 0.8× portfolio → recruit more like the top quartile</td><td>Index 0.8 to 2× → coaching and new scripts</td><td>&lt; 5 registrants after 3 weeks (drop the ambassador)</td></tr>
+      <tr><td class="k"><b>5 Paid + creators</b><br/>₹ per registrant and commitment · low-intent audience</td><td>₹ per registrant ≤ ₹80 and ≥ 85% still confirmed at T-14</td><td>Per ad set / creator code</td><td>Both met → add budget from the reserve</td><td>Cost index 1.2 to 2× → retargeting only</td><td>Index ≥ 2× and confirmed below the floor (the dashboard's rule)</td></tr>
+    </table>
+  </div>
+
+  <div class="loop">
+    <div><b>1 · Measure (Overview)</b>Move the campaign clock to any date. Targets switch versions on 15 Mar, with no future data leaking in. Pacing shows what daily registrations are needed to hit goal.</div>
+    <div><b>2 · Diagnose (Diagnose / Campaigns)</b>A stage-by-stage heatmap against the portfolio. Rules flag scale, fix or cut with the reason: cost per registrant and confirmed share before the event, cost per visitor and show-up after.</div>
+    <div><b>3 · Decide (Plan)</b>A budget simulator using the same elasticity as slide 1. The thresholds above are editable settings, shared with the copilot. "Save as plan" writes budgets and an entry in the decision log.</div>
+    <div><b>4 · Execute (Execute + Copilot)</b>Ask "why is Paid Social flagged?". The copilot queries live data, separates evidence from assumptions, drafts a task with owner, deadline and KPI, and you confirm it onto the board.</div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1fr 1fr">
+    <div class="card">
+      <h2>Portfolio triggers: what we do when the numbers move</h2>
+      <table>
+        <tr><th>Signal (checked weekly)</th><th>Action</th></tr>
+        <tr><td>Registrations below 85% of the required daily pace for 7 days</td><td>Release the ₹15k reserve to the channel with the lowest cost index; the copilot drafts the task</td></tr>
+        <tr><td>Confirmed registrations reach 95% of venue capacity</td><td>Stop acquisition spend, open the waitlist, put all effort into show-up</td></tr>
+        <tr><td>Any channel's share still confirmed falls below 85% at T-14</td><td>Start the reminder ladder for that channel and hold its budget flat</td></tr>
+        <tr><td>Data changes (late ledger posts, credits, status corrections)</td><td>The change log flags it; rules and projections recalculate; re-read before deciding</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>What would change my mind</h2>
+      <ul>
+        <li><b>Holdout shows reminders don't lift show-up</b> → the 2,860 target falls back to the 2,540 base. Shift the reserve to referrals, the next-best proven channel.</li>
+        <li><b>Peer channels saturate early</b> (cost index rising week on week) → the elasticity is below 0.7. Cap them and test a fresh audience: young tech professionals via employee clubs.</li>
+        <li><b>Paid retargeting reaches ≤ ₹80 per registrant with ≥ 85% still confirmed</b> → paid has earned a scale-up; it re-enters through the same rule.</li>
+        <li><b>Unanswerable today:</b> age, college of attendee, true incremental lift. Add college and WhatsApp opt-in to the form and keep a 10% holdout in every channel.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Thresholds are starting points, set from 2025 portfolio averages (₹142 per attributed visitor, 68.8% show-up, 89% still confirmed). Revisit them after the first two weekly reads.</span><span>Anany Dev Choudhary · github.com/satvik1a1/campusfest-growth-center</span></div>
+</section>
+</body>
+</html>
