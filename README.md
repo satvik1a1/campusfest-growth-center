@@ -184,7 +184,7 @@ Impact (incremental verified visitors, 1–10) × Confidence (strength and sampl
 | Supabase | Free | Postgres (Mumbai), REST API, Edge Functions (copilot, one-time loader), RLS, pg_net (to trigger the loader) |
 | Google AI Studio / Gemini API | Free tier | Copilot LLM with function calling |
 | Vercel | Hobby | Hosting the app shell; the JS/CSS bundle is served from this repo via jsDelivr at a pinned commit |
-| Design | n/a | "Festival night" theme: indigo sidebar, violet → pink → tangerine signature gradient, one colour per section, Poppins + Inter. The deck uses the same system (`docs/strategy/slides.html`, rendered to PDF with Playwright). |
+| Design | n/a | Monochrome "systems" theme in the style of RISA Labs' site: black, white and grey on a faint grid, one blue accent for the outcome, red only for bad news, Inter + Inter Display. Chart colours (blue, orange, teal, violet) were checked for colour-blind separation. The deck uses the same system (`docs/strategy/slides.html`, rendered to PDF with Playwright). |
 | GitHub | Free | Source, dataset, docs |
 | React 19, d3-scale/d3-shape (charts hand-built), marked + DOMPurify, react-icons, esbuild | OSS | Front end (charts hand-built on d3 scales) |
 | Python (pandas), PostgreSQL 16, Playwright | OSS | Independent metric reconciliation, local DB, headless browser tests, PDF rendering |
