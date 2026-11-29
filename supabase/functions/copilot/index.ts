@@ -32,6 +32,7 @@ const TOOL_DECLS = [
   { name: "get_campaign_metrics", description: "Per-campaign funnel and efficiency as of a date: impressions, clicks, sessions, form starts, spend, identified people, registrants, confirmed/cancelled/waitlisted, verified visitors, opt-outs, email stats, stage conversion rates, cost per registrant/visitor, shares.", parameters: S("OBJECT", undefined, { properties: { as_of: DATE, campaign_ids: S("ARRAY", "Optional campaign_id filter e.g. ['C02']", { items: S("STRING") }) } }) },
   { name: "get_campaign_diagnostics", description: "Rule-based diagnosis per campaign: cost-per-visitor index vs portfolio, stage indices vs portfolio, bottleneck stage, scale/change/stop/keep/test recommendation and reason, plus the thresholds used.", parameters: S("OBJECT", undefined, { properties: { as_of: DATE } }) },
   { name: "get_trend", description: "Time series of spend, identified people, registrants, cancellations and verified visitors (daily or weekly), optionally for one campaign, between two dates.", parameters: S("OBJECT", undefined, { properties: { campaign_id: S("STRING"), start_date: S("STRING"), end_date: S("STRING"), granularity: S("STRING", "day or week", { enum: ["day", "week"] }), as_of: DATE } }) },
+  { name: "get_funnel_deep_dive", description: "Person-level funnel traced stage by stage (identified -> started form -> registered -> still confirmed -> verified visitor) with drop-off counts by reason, intent signals (brochure, question, email click, opt-out) vs registration and show-up, speed-to-register and registration lead-time vs show-up, cancellation lag, arrival by day/hour, gate quality. Optional campaign filter (first-campaign attribution).", parameters: S("OBJECT", undefined, { properties: { as_of: DATE, campaign_id: S("STRING") } }) },
   { name: "get_data_quality", description: "Data caveats: duplicates removed at import, ledger credits, excluded non-external admissions, denied/pending check-ins, manual check-ins, multi-admission visitors, walk-ins, confirmed no-shows, people without registration.", parameters: S("OBJECT", undefined, { properties: { as_of: DATE } }) },
   { name: "list_tasks", description: "Execution tasks with owner, campaign, due date, status, priority, KPI. Overdue is judged against the as-of date.", parameters: S("OBJECT", undefined, { properties: { campaign_id: S("STRING"), status: S("STRING", "todo | in_progress | blocked | done"), owner_id: S("STRING") } }) },
   { name: "get_plan_context", description: "All target versions, campaign plan (status, owner, planned budget, notes), team, decision log and the tunable assumptions/thresholds in settings.", parameters: S("OBJECT", undefined, { properties: {} }) },
@@ -91,6 +92,8 @@ async function runTool(name: string, args: any, ctx: Ctx): Promise<unknown> {
       }
       return { granularity: gran, campaign_id: args?.campaign_id ?? "all", rows };
     }
+    case "get_funnel_deep_dive":
+      return await rpc("funnel_deep_dive", { p_as_of: asOf, p_campaign_id: args?.campaign_id || null });
     case "get_data_quality":
       return await rpc("data_quality", { p_as_of: asOf });
     case "list_tasks": {

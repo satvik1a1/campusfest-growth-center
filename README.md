@@ -1,11 +1,11 @@
 # CampusFest Growth Center: attendee growth command center
 
-**RISA Labs · Growth APM assignment · Challenge A (Attendee Growth) · Anany Dev Choudhary (IIT Kanpur)**
+**RISA Labs · Growth APM assignment · Challenge A (Attendee Growth) · Satvik Pratap Singh (Roll No. 2280709881, IIT Kanpur)**
 
 | Deliverable | Link |
 |---|---|
 | Working product (dashboard + management tool + AI copilot) | **https://campusfest-growth-center-eta-ivory.vercel.app** |
-| 3-slide strategy PDF | [`docs/strategy/Anany_Dev_Choudhary_RISA_Growth_APM_Strategy.pdf`](docs/strategy/Anany_Dev_Choudhary_RISA_Growth_APM_Strategy.pdf) (source: [`slides.html`](docs/strategy/slides.html)) |
+| 3-slide strategy PDF | [`docs/strategy/Satvik_Pratap_Singh_RISA_Growth_APM_Strategy.pdf`](docs/strategy/Satvik_Pratap_Singh_RISA_Growth_APM_Strategy.pdf) (source: [`slides.html`](docs/strategy/slides.html)) |
 | Source code, SQL and cleaned dataset | this repository |
 
 The Growth Center is the tool a festival growth team would use every week to **measure** the funnel, **diagnose** where it leaks, **decide** where budget goes next, and **execute** through owners and tasks. An embedded **Growth Copilot** answers questions using only the live database, shows how it got each answer, and turns insights into tasks the user confirms.
@@ -23,6 +23,7 @@ Run the festival in **Bengaluru**, the district with the most colleges in India 
 | Page | Job (from the brief) | What it does |
 |---|---|---|
 | **Overview** | Measure | Goal tiles (verified visitors, registrants, identified people, spend) against the target version active on the chosen date; a funnel strip separating anonymous platform events from identified people; cumulative registrants/visitors against step-changing goals; spend against budget; a "needs attention" list (rule flags, overdue tasks, data caveats); a projection before the event. |
+| **Funnel** | Measure / Diagnose | Every campaign-acquired person traced stage by stage (identified → started form → registered → still confirmed → verified visitor) with step conversion and drop at each stage; every drop-off reason ranked with the play that recovers it; intent signals (brochure, question, email click, opt-out) vs registration and show-up; speed to register, registration lead time and cancellation timing; arrival by day and hour; gate quality. Filterable by campaign and by the campaign clock (`funnel_deep_dive(d, campaign)`). |
 | **Campaigns** | Measure / Diagnose | Sortable scoreboard: spend against planned budget, identified people, registrants, visitors, show-up, ₹ per registrant and per visitor, the rule's recommendation. Efficiency map: cost per visitor against show-up (before the event it switches to cost per registrant against share still confirmed). A detail drawer per campaign: stage conversions, trend, tasks, editable status/owner/budget/notes. |
 | **Diagnose** | Diagnose | A heatmap of every funnel stage indexed against the portfolio, with each campaign's weakest stage outlined; what happened to every campaign's registrants (attended, no-show, cancelled, waitlisted, never confirmed); nurture-email health; a data-quality panel. |
 | **Plan** | Support decisions | Budget reallocation simulator (diminishing returns, rule-based auto-allocate, "Save as plan" writes campaign budgets and decision-log entries); editable decision thresholds and assumptions shared with the copilot; the decision log. |
@@ -77,6 +78,13 @@ Supabase Postgres (ap-south-1)
 | Shared names ≠ same person | `person_id` is the only identity key. |
 | Attribution | Single-touch: the registration's recorded acquisition campaign; walk-ins (125) are unattributed. |
 
+**Stage-level findings** (Funnel page, campaign-acquired people, final date):
+* 3,500 identified → 3,075 started the form (87.9%) → 2,800 registered (91.1% of starters; 275 abandoned) → 2,500 still confirmed (89.3%) → 1,925 verified visitors (77.0% of confirmed). The largest recoverable drop is the **575 confirmed no-shows**.
+* **Intent predicts attendance:** brochure downloaders showed up 74.7% vs 61.9% (+12.8 pts); people who asked a question showed up 79.4% vs 68.0%. Nurture-email clicks show no show-up lift, and their raw registration rate is lower because emails target stalled leads (selection bias).
+* **Early registrants fade:** registered 4+ weeks out → 65.3% show-up; within 4 weeks → 72.8%.
+* **Cancellations are fast:** 83% happen within 3 days of registering.
+* **Arrival:** 1,350 first arrived on day 1, 575 on day 2; 700 came both days; arrivals are flat from 10:00 to 17:00. Gate: 80 people had a failed scan, of whom 20 were later admitted.
+
 **Headline reconciliation** (independently recomputed in pandas, then by the SQL, then on the live database; all match):
 3,625 identified external people · 2,800 registrants (2,500 still confirmed, 183 cancelled, 88 waitlisted, 29 interested) · **2,050 verified visitors** (1,925 registered + 125 walk-ins) · ₹2,74,000 net spend · ₹133.7 per verified visitor.
 
@@ -100,7 +108,7 @@ Supabase Postgres (ap-south-1)
 
 | Tool | Purpose |
 |---|---|
-| `get_kpi_summary`, `get_campaign_metrics`, `get_campaign_diagnostics`, `get_trend`, `get_data_quality` | The same SQL functions the dashboard uses, as of the dashboard's date |
+| `get_kpi_summary`, `get_campaign_metrics`, `get_campaign_diagnostics`, `get_funnel_deep_dive`, `get_trend`, `get_data_quality` | The same SQL functions the dashboard uses, as of the dashboard's date |
 | `list_tasks`, `get_plan_context`, `get_recent_changes` | Tasks (overdue against the as-of date), targets, plan, team, decisions, settings, audit log |
 | `run_sql` | One `SELECT`/`WITH` for unfamiliar questions. Runs via PostgREST GET, so in a **read-only transaction**; the function also refuses to run otherwise, and has an 8 s timeout and a 300-row cap |
 | `calculate` | mathjs, for exact arithmetic on every derived figure |
@@ -161,7 +169,7 @@ Impact (incremental verified visitors, 1–10) × Confidence (strength and sampl
 **Prerequisites:** a Supabase project, a Gemini API key, Node 20+.
 
 1. **Database**: run in order in the Supabase SQL editor (or `supabase db push`):
-   `supabase/migrations/001_schema.sql` → `002_analytics.sql` → `003_security_reset.sql` → `004_diagnostics_v2.sql`, then `supabase/seed_01_reference.sql` and `supabase/seed_02_plan.sql`.
+   `supabase/migrations/001_schema.sql` → `002_analytics.sql` → `003_security_reset.sql` → `004_diagnostics_v2.sql` → `006_funnel_deep_dive.sql`, then `supabase/seed_01_reference.sql` and `supabase/seed_02_plan.sql`.
 2. **Load data**: either deploy `supabase/functions/seed-loader` and call it once (it upserts `data/*.csv` from this repo), or `\copy` each CSV in `data/`. Then run `select public.snapshot_src();` and `005_change_log_triggers.sql`.
 3. **Copilot**: deploy `supabase/functions/copilot` (verify JWT on) and add the secret `GEMINI_API_KEY`.
 4. **Web**: `cd web && npm install && npm run build` → static `dist/`. Set your project URL and anon key in `web/src/api.js` (or `window.__CFG__`). Deploy `dist/` to any static host (Vercel used here).
@@ -176,8 +184,9 @@ Impact (incremental verified visitors, 1–10) × Confidence (strength and sampl
 | Supabase | Free | Postgres (Mumbai), REST API, Edge Functions (copilot, one-time loader), RLS, pg_net (to trigger the loader) |
 | Google AI Studio / Gemini API | Free tier | Copilot LLM with function calling |
 | Vercel | Hobby | Hosting the app shell; the JS/CSS bundle is served from this repo via jsDelivr at a pinned commit |
+| Design | n/a | "Festival night" theme: indigo sidebar, violet → pink → tangerine signature gradient, one colour per section, Poppins + Inter. The deck uses the same system (`docs/strategy/slides.html`, rendered to PDF with Playwright). |
 | GitHub | Free | Source, dataset, docs |
-| React 19, d3-scale/d3-shape, marked + DOMPurify, react-icons, esbuild | OSS | Front end (charts hand-built on d3 scales) |
+| React 19, d3-scale/d3-shape (charts hand-built), marked + DOMPurify, react-icons, esbuild | OSS | Front end (charts hand-built on d3 scales) |
 | Python (pandas), PostgreSQL 16, Playwright | OSS | Independent metric reconciliation, local DB, headless browser tests, PDF rendering |
 | Claude (Anthropic) | n/a | AI pair-programmer for code, SQL, copy and the deck. All numbers were verified independently (pandas vs SQL vs live DB) and every copilot behaviour was tested on the deployment. |
 
